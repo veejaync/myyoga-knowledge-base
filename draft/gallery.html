@@ -1,9 +1,9 @@
-
- 
- 
- Image library · My Yoga Knowledge Base (draft) 
- 
- 
+<!DOCTYPE html>
+<html lang="en" data-theme="olive" data-pattern="dots">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image library · My Yoga Knowledge Base (draft)</title>
+<link rel="stylesheet" href="draft.css"><script src="draft.js"></script>
+<style>
 /* Slice 1 (issue #38): image library on top of the issue-35 draft design system. */
 .lib-bar{display:flex;flex-direction:column;gap:16px;margin:6px 0 4px}
 .lib-groups{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
@@ -58,48 +58,48 @@ dialog#detail::backdrop{background:rgba(34,40,26,.5);backdrop-filter:blur(3px)}
 .benefits ul{margin:0;padding-left:20px;font-size:.9rem;color:var(--muted)}
 @media(max-width:760px){.detail-inner{grid-template-columns:1fr}.detail-media{min-height:0;max-height:300px}.detail-body{padding:20px}.lib-groups{gap:16px}}
 @media(max-width:420px){.lib-grid{grid-template-columns:1fr 1fr;gap:12px}.lib-body{padding:11px 12px 13px}.lib-body h3{font-size:.94rem}}
- 
- 
- My Yoga Knowledge Base Home Beginner Intermediate Advanced Warm-up Research / Theory Image library 
- 
- 
- Home / Image library 
- Slice 1 · Image library · issue #38 
- The image library 
- Every asana, warm-up and breathing technique in one gallery. One image per item, tagged so a procedure or a step can point at it instead of holding its own copy. 
- Draft for review, issue #38. Seeded from what your site already has: the 33 asana photos under images/asanas, and the three breathing techniques written on your Breath & Practice page. Level tags are proposed, so you can see the filtering work; they all come from one list and are easy to change. Instructions, dos, don'ts and contradictions read to fill wherever your notes don't have them yet. 
- 
- 
- 
- 
- 
- Level 
- Type 
- Focus 
- 
- 
- 
- 
- Nothing matches those filters Try another level or type, or clear the filters. 
- 
- 
- 
- 
- 
- 
- × 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- Draft for review, issue #38. Not the live site. One image, many exercises. Learn thoughtfully. 
- 
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M19.8 3.2C11.3 3.5 5.2 6.2 4.1 11.6c-.6 2.8 1.3 5.1 4 5.1 5.2 0 9.9-6.1 11.7-13.5ZM4.3 20.8c1.9-6.2 5.6-10.1 11.5-13.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></span><span>My Yoga Knowledge Base</span></a><nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="beginner.html">Beginner</a><a href="intermediate.html">Intermediate</a><a href="advanced.html">Advanced</a><a href="warm-up.html">Warm-up</a><a href="research.html">Research / Theory</a><a href="gallery.html" aria-current="page">Image library</a></nav></header>
+<main>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / Image library</div>
+<div class="page-head"><span class="eyebrow">Slice 1 · Image library · issue #38</span>
+<h1>The image <em>library</em></h1>
+<p class="lead">Every asana, warm-up and breathing technique in one gallery. One image per item, tagged so a procedure or a step can point at it instead of holding its own copy.</p></div>
+<div class="note-banner">Draft for review, issue #38. Seeded from what your site already has: the 33 asana photos under <i>images/asanas</i>, and the three breathing techniques written on your Breath &amp; Practice page. <b>Level tags are proposed</b>, so you can see the filtering work; they all come from one list and are easy to change. Instructions, dos, don'ts and contradictions read <i>to fill</i> wherever your notes don't have them yet.</div>
+</div>
+<section class="section wrap">
+<div class="lib-bar">
+<label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search by name, e.g. tree, twist, breathing" aria-label="Search the library by name"></label>
+<div class="lib-groups">
+<div class="lib-group"><span class="lib-label">Level</span><div class="chips" id="f-level" role="group" aria-label="Filter by level"></div></div>
+<div class="lib-group"><span class="lib-label">Type</span><div class="chips" id="f-type" role="group" aria-label="Filter by type"></div></div>
+<div class="lib-group"><span class="lib-label">Focus</span><select id="f-focus" aria-label="Filter by body focus"></select></div>
+</div>
+</div>
+<p class="lib-count" id="count" aria-live="polite"></p>
+<div class="lib-grid" id="grid"></div>
+<div class="lib-none" id="none" hidden><b>Nothing matches those filters</b>Try another level or type, or clear the filters.</div>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="d-name">
+<div class="detail-inner">
+<div class="detail-media" id="d-media"></div>
+<div class="detail-body">
+<div class="detail-top"><span class="eyebrow" id="d-type"></span><button class="detail-close" id="d-close" aria-label="Close">×</button></div>
+<h2 id="d-name"></h2>
+<p class="detail-sub" id="d-sub"></p>
+<div class="chips" id="d-chips"></div>
+<p class="detail-note" id="d-note" hidden></p>
+<dl class="fields" id="d-fields"></dl>
+<div class="benefits" id="d-benefits"></div>
+<p class="detail-ref" id="d-ref"></p>
+</div>
+</div>
+</dialog>
+<footer class="site-footer wrap"><span>Draft for review, issue #38. Not the live site.</span><span>One image, many exercises. Learn thoughtfully.</span></footer>
+<script>
 const ITEMS=[
 {"id":"tree-pose","name":"Tree Pose","sanskrit":"Vrksasana","type":"asana","level":"beginner","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/tree-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
 {"id":"dancer-pose","name":"Dancer Pose","sanskrit":"Natarajasana","type":"asana","level":"intermediate","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/dancer-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
@@ -163,102 +163,102 @@ const ITEMS=[
 {"id":"warm-up-sequence","name":"Warm-up sequence","sanskrit":"movement names to fill","type":"warm-up","level":"to assign","focus":"Warm-up","img":"","instructions":"","dos":"","donts":"","cautions":"","benefits":[],"source":"Your warm-up draft page has five movement rows with no names yet"}
 ];
 (function(){
- var LEVELS=[["all","All levels"],["beginner","Beginner"],["intermediate","Intermediate"],["advanced","Advanced"],["to assign","To assign"]];
- var TYPES=[["all","All types"],["asana","Asana"],["warm-up","Warm-up"],["breathing","Breathing"]];
- var TYPE_LABEL={asana:"Asana","warm-up":"Warm-up",breathing:"Breathing"};
- var LEVEL_LABEL={beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced","to assign":"To assign"};
- var state={level:"all",type:"all",focus:"all",q:""};
- var elGrid=document.getElementById("grid"),elCount=document.getElementById("count"),elNone=document.getElementById("none");
- var elLevel=document.getElementById("f-level"),elType=document.getElementById("f-type"),elFocus=document.getElementById("f-focus"),elQ=document.getElementById("q");
- var dlg=document.getElementById("detail");
+  var LEVELS=[["all","All levels"],["beginner","Beginner"],["intermediate","Intermediate"],["advanced","Advanced"],["to assign","To assign"]];
+  var TYPES=[["all","All types"],["asana","Asana"],["warm-up","Warm-up"],["breathing","Breathing"]];
+  var TYPE_LABEL={asana:"Asana","warm-up":"Warm-up",breathing:"Breathing"};
+  var LEVEL_LABEL={beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced","to assign":"To assign"};
+  var state={level:"all",type:"all",focus:"all",q:""};
+  var elGrid=document.getElementById("grid"),elCount=document.getElementById("count"),elNone=document.getElementById("none");
+  var elLevel=document.getElementById("f-level"),elType=document.getElementById("f-type"),elFocus=document.getElementById("f-focus"),elQ=document.getElementById("q");
+  var dlg=document.getElementById("detail");
 
- function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&","<":"<",">":">",'"':"""}[c]})}
- function sentences(s){return s.split(/(?<=\.)\s+/).filter(Boolean)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function sentences(s){return s.split(/(?<=\.)\s+/).filter(Boolean)}
 
- function chips(host,list,key){
- host.innerHTML=list.map(function(o){return ' '+esc(o[1])+' '}).join("");
- host.querySelectorAll("button").forEach(function(b){
- b.addEventListener("click",function(){state[key]=b.dataset.v;chips(host,list,key);render()});
- });
- }
- var focuses=["all"].concat(ITEMS.map(function(i){return i.focus}).filter(function(v,ix,a){return a.indexOf(v)===ix}));
- elFocus.innerHTML=focuses.map(function(f){return ' '+(f==="all"?"All focus areas":esc(f))+' '}).join("");
- elFocus.addEventListener("change",function(){state.focus=elFocus.value;render()});
- elQ.addEventListener("input",function(){state.q=elQ.value.trim().toLowerCase();render()});
+  function chips(host,list,key){
+    host.innerHTML=list.map(function(o){return '<button type="button" data-v="'+esc(o[0])+'" aria-pressed="'+(state[key]===o[0])+'">'+esc(o[1])+'</button>'}).join("");
+    host.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){state[key]=b.dataset.v;chips(host,list,key);render()});
+    });
+  }
+  var focuses=["all"].concat(ITEMS.map(function(i){return i.focus}).filter(function(v,ix,a){return a.indexOf(v)===ix}));
+  elFocus.innerHTML=focuses.map(function(f){return '<option value="'+esc(f)+'">'+(f==="all"?"All focus areas":esc(f))+'</option>'}).join("");
+  elFocus.addEventListener("change",function(){state.focus=elFocus.value;render()});
+  elQ.addEventListener("input",function(){state.q=elQ.value.trim().toLowerCase();render()});
 
- function matches(i){
- if(state.level!=="all"&&i.level!==state.level)return false;
- if(state.type!=="all"&&i.type!==state.type)return false;
- if(state.focus!=="all"&&i.focus!==state.focus)return false;
- if(state.q){
- var hay=(i.name+" "+i.sanskrit+" "+i.focus+" "+TYPE_LABEL[i.type]).toLowerCase();
- if(hay.indexOf(state.q)<0)return false;
- }
- return true;
- }
- function filled(i){return ["instructions","dos","donts","cautions"].filter(function(k){return i[k]}).length}
+  function matches(i){
+    if(state.level!=="all"&&i.level!==state.level)return false;
+    if(state.type!=="all"&&i.type!==state.type)return false;
+    if(state.focus!=="all"&&i.focus!==state.focus)return false;
+    if(state.q){
+      var hay=(i.name+" "+i.sanskrit+" "+i.focus+" "+TYPE_LABEL[i.type]).toLowerCase();
+      if(hay.indexOf(state.q)<0)return false;
+    }
+    return true;
+  }
+  function filled(i){return ["instructions","dos","donts","cautions"].filter(function(k){return i[k]}).length}
 
- function media(i){
- if(i.img)return ' ';
- return ' image to come ';
- }
+  function media(i){
+    if(i.img)return '<img src="'+esc(i.img)+'" alt="'+esc(i.name+(i.sanskrit?" ("+i.sanskrit+")":""))+'" loading="lazy" decoding="async">';
+    return '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4 17l5-5 4 4 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>image to come</span></div>';
+  }
 
- function card(i){
- var n=filled(i);
- var meta=n===4?"Instructions, dos, don'ts and contradictions written":(n===0?"Fields to fill: instructions, dos, don'ts, contradictions":n+" of 4 fields written · the rest to fill");
- return ' '
- +' '+media(i)+' '
- +' '+esc(i.name)+' '
- +(i.sanskrit?' '+esc(i.sanskrit)+' ':'')
- +' '+esc(LEVEL_LABEL[i.level])+' '+esc(TYPE_LABEL[i.type])+' '+esc(i.focus)+' '
- +' '+esc(meta)+' ';
- }
+  function card(i){
+    var n=filled(i);
+    var meta=n===4?"Instructions, dos, don'ts and contradictions written":(n===0?"Fields to fill: instructions, dos, don'ts, contradictions":n+" of 4 fields written · the rest to fill");
+    return '<article class="lib-item" role="button" tabindex="0" data-id="'+esc(i.id)+'" aria-label="Open '+esc(i.name)+'">'
+      +'<div class="lib-media">'+media(i)+'</div>'
+      +'<div class="lib-body"><h3>'+esc(i.name)+'</h3>'
+      +(i.sanskrit?'<p class="lib-sk">'+esc(i.sanskrit)+'</p>':'')
+      +'<div class="chips"><span class="chip">'+esc(LEVEL_LABEL[i.level])+'</span><span class="chip">'+esc(TYPE_LABEL[i.type])+'</span><span class="chip todo">'+esc(i.focus)+'</span></div>'
+      +'<p class="lib-meta">'+esc(meta)+'</p></div></article>';
+  }
 
- function render(){
- var list=ITEMS.filter(matches);
- elGrid.innerHTML=list.map(card).join("");
- elCount.textContent="Showing "+list.length+" of "+ITEMS.length+" items.";
- elNone.hidden=list.length>0;
- elGrid.querySelectorAll(".lib-item").forEach(function(b){
- b.addEventListener("click",function(){open(b.dataset.id)});
- b.addEventListener("keydown",function(e){
- if(e.key==="Enter"||e.key===" "){e.preventDefault();open(b.dataset.id)}
- });
- });
- }
+  function render(){
+    var list=ITEMS.filter(matches);
+    elGrid.innerHTML=list.map(card).join("");
+    elCount.textContent="Showing "+list.length+" of "+ITEMS.length+" items.";
+    elNone.hidden=list.length>0;
+    elGrid.querySelectorAll(".lib-item").forEach(function(b){
+      b.addEventListener("click",function(){open(b.dataset.id)});
+      b.addEventListener("keydown",function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();open(b.dataset.id)}
+      });
+    });
+  }
 
- function field(label,value,kind){
- var body;
- if(!value){body=' to fill '}
- else if(kind==="ol"){body=' '+sentences(value).map(function(s){return " "+esc(s)+" "}).join("")+' '}
- else if(kind==="ul"){body=' '+sentences(value).map(function(s){return " "+esc(s)+" "}).join("")+' '}
- else{body=' '+esc(value)+' '}
- return ' '+label+' '+body+' ';
- }
+  function field(label,value,kind){
+    var body;
+    if(!value){body='<span class="tofill">to fill</span>'}
+    else if(kind==="ol"){body='<ol>'+sentences(value).map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ol>'}
+    else if(kind==="ul"){body='<ul>'+sentences(value).map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ul>'}
+    else{body='<p style="margin:0">'+esc(value)+'</p>'}
+    return '<div class="field"><dt>'+label+'</dt><dd>'+body+'</dd></div>';
+  }
 
- function open(id){
- var i=ITEMS.filter(function(x){return x.id===id})[0];
- if(!i)return;
- dlg.classList.toggle("no-img",!i.img);
- document.getElementById("d-media").innerHTML=media(i);
- document.getElementById("d-type").textContent=TYPE_LABEL[i.type]+" · "+i.focus;
- document.getElementById("d-name").textContent=i.name;
- document.getElementById("d-sub").textContent=(i.sanskrit?i.sanskrit+" · ":"")+(i.source?("fields from "+i.source):"fields to fill from your own notes");
- document.getElementById("d-chips").innerHTML=' Level: '+esc(LEVEL_LABEL[i.level])+' '+esc(TYPE_LABEL[i.type])+' '+esc(i.focus)+' ';
- document.getElementById("d-fields").innerHTML=field("Instructions",i.instructions,"ol")+field("Dos",i.dos,"ul")+field("Don'ts",i.donts,"ul")+field("Contradictions / cautions",i.cautions,"p");
- document.getElementById("d-benefits").innerHTML=i.benefits&&i.benefits.length
- ? ' Potential benefits'+(i.type==="asana"?" (from your asana page)":"")+' '+i.benefits.map(function(b){return " "+esc(b)+" "}).join("")+' '
- : '';
- var dn=document.getElementById("d-note"); dn.textContent=i.note||""; dn.hidden=!i.note;
- document.getElementById("d-ref").innerHTML='Reference id '+esc(i.id)+' - a procedure or a step points at this id instead of copying the image.';
- if(typeof dlg.showModal==="function"){dlg.showModal()}else{dlg.setAttribute("open","")}
- }
- document.getElementById("d-close").addEventListener("click",function(){dlg.close()});
- dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  function open(id){
+    var i=ITEMS.filter(function(x){return x.id===id})[0];
+    if(!i)return;
+    dlg.classList.toggle("no-img",!i.img);
+    document.getElementById("d-media").innerHTML=media(i);
+    document.getElementById("d-type").textContent=TYPE_LABEL[i.type]+" · "+i.focus;
+    document.getElementById("d-name").textContent=i.name;
+    document.getElementById("d-sub").textContent=(i.sanskrit?i.sanskrit+" · ":"")+(i.source?("fields from "+i.source):"fields to fill from your own notes");
+    document.getElementById("d-chips").innerHTML='<span class="chip">Level: '+esc(LEVEL_LABEL[i.level])+'</span><span class="chip">'+esc(TYPE_LABEL[i.type])+'</span><span class="chip todo">'+esc(i.focus)+'</span>';
+    document.getElementById("d-fields").innerHTML=field("Instructions",i.instructions,"ol")+field("Dos",i.dos,"ul")+field("Don'ts",i.donts,"ul")+field("Contradictions / cautions",i.cautions,"p");
+    document.getElementById("d-benefits").innerHTML=i.benefits&&i.benefits.length
+      ? '<h4>Potential benefits'+(i.type==="asana"?" (from your asana page)":"")+'</h4><ul>'+i.benefits.map(function(b){return "<li>"+esc(b)+"</li>"}).join("")+'</ul>'
+      : '';
+    var dn=document.getElementById("d-note"); dn.textContent=i.note||""; dn.hidden=!i.note;
+    document.getElementById("d-ref").innerHTML='Reference id <code>'+esc(i.id)+'</code> - a procedure or a step points at this id instead of copying the image.';
+    if(typeof dlg.showModal==="function"){dlg.showModal()}else{dlg.setAttribute("open","")}
+  }
+  document.getElementById("d-close").addEventListener("click",function(){dlg.close()});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 
- chips(elLevel,LEVELS,"level");
- chips(elType,TYPES,"type");
- render();
+  chips(elLevel,LEVELS,"level");
+  chips(elType,TYPES,"type");
+  render();
 })();
- 
- 
+</script>
+</body></html>
