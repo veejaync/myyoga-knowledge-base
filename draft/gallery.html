@@ -60,7 +60,419 @@ dialog#detail::backdrop{background:rgba(34,40,26,.5);backdrop-filter:blur(3px)}
 @media(max-width:420px){.lib-grid{grid-template-columns:1fr 1fr;gap:12px}.lib-body{padding:11px 12px 13px}.lib-body h3{font-size:.94rem}}
 </style></head>
 <body>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M19.8 3.2C11.3 3.5 5.2 6.2 4.1 11.6c-.6 2.8 1.3 5.1 4 5.1 5.2 0 9.9-6.1 11.7-13.5ZM4.3 20.8c1.9-6.2 5.6-10.1 11.5-13.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></span><span>My Yoga Knowledge Base</span></a><nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="beginner.html">Beginner</a><a href="intermediate.html">Intermediate</a><a href="advanced.html">Advanced</a><a href="warm-up.html">Warm-up</a><a href="research.html">Research / Theory</a><a href="gallery.html" aria-current="page">Image library</a></nav></header>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M19.8 3.2C11.3 3.5 5.2 6.2 4.1 11.6c-.6 2.8 1.3 5.1 4 5.1 5.2 0 9.9-6.1 11.7-13.5ZM4.3 20.8c1.9-6.2 5.6-10.1 11.5-13.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></span><span>My Yoga Knowledge Base</span></a><nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="beginner.html">Beginner</a><a href="intermediate.html">Intermediate</a><a href="advanced.html">Advanced</a><a href="warm-up.html">Warm-up</a><a href="research.html">Research / Theory</a><a href="gallery.html" aria-current="page">Image library</a><a href="practice.html">Daily practice</a></nav></header>
+<main>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / Image library</div>
+<div class="page-head"><span class="eyebrow">Slice 1 · Image library · issue #38</span>
+<h1>The image <em>library</em></h1>
+<p class="lead">Every asana, warm-up and breathing technique in one gallery. One image per item, tagged so a procedure or a step can point at it instead of holding its own copy.</p></div>
+<div class="note-banner">Draft for review, issue #38. Seeded from what your site already has: the 33 asana photos under <i>images/asanas</i>, and the three breathing techniques written on your Breath &amp; Practice page. <b>Level tags are proposed</b>, so you can see the filtering work; they all come from one list and are easy to change. Instructions, dos, don'ts and contradictions read <i>to fill</i> wherever your notes don't have them yet.</div>
+</div>
+<section class="section wrap">
+<div class="lib-bar">
+<label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search by name, e.g. tree, twist, breathing" aria-label="Search the library by name"></label>
+<div class="lib-groups">
+<div class="lib-group"><span class="lib-label">Level</span><div class="chips" id="f-level" role="group" aria-label="Filter by level"></div></div>
+<div class="lib-group"><span class="lib-label">Type</span><div class="chips" id="f-type" role="group" aria-label="Filter by type"></div></div>
+<div class="lib-group"><span class="lib-label">Focus</span><select id="f-focus" aria-label="Filter by body focus"></select></div>
+</div>
+</div>
+<p class="lib-count" id="count" aria-live="polite"></p>
+<div class="lib-grid" id="grid"></div>
+<div class="lib-none" id="none" hidden><b>Nothing matches those filters</b>Try another level or type, or clear the filters.</div>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="d-name">
+<div class="detail-inner">
+<div class="detail-media" id="d-media"></div>
+<div class="detail-body">
+<div class="detail-top"><span class="eyebrow" id="d-type"></span><button class="detail-close" id="d-close" aria-label="Close">×</button></div>
+<h2 id="d-name"></h2>
+<p class="detail-sub" id="d-sub"></p>
+<div class="chips" id="d-chips"></div>
+<p class="detail-note" id="d-note" hidden></p>
+<dl class="fields" id="d-fields"></dl>
+<div class="benefits" id="d-benefits"></div>
+<p class="detail-ref" id="d-ref"></p>
+</div>
+</div>
+</dialog>
+<footer class="site-footer wrap"><span>Draft for review, issue #38. Not the live site.</span><span>One image, many exercises. Learn thoughtfully.</span></footer>
+<script>
+const ITEMS=[
+{"id":"tree-pose","name":"Tree Pose","sanskrit":"Vrksasana","type":"asana","level":"beginner","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/tree-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"dancer-pose","name":"Dancer Pose","sanskrit":"Natarajasana","type":"asana","level":"intermediate","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/dancer-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"eagle-pose","name":"Eagle Pose","sanskrit":"Garudasana","type":"asana","level":"intermediate","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/eagle-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"downward-facing-dog","name":"Downward-Facing Dog","sanskrit":"Adho Mukha Svanasana","type":"asana","level":"beginner","focus":"Inversions","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/inversions/downward-facing-dog.png","benefits":["Some variations engage the core, arms, and shoulders.","Offer a chance to practise balance and coordination.","Encourage focus and awareness of body position.","Build confidence only with suitable preparation and guidance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"legs-up-the-wall","name":"Legs-Up-the-Wall","sanskrit":"Viparita Karani","type":"asana","level":"beginner","focus":"Inversions","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/inversions/legs-up-the-wall.png","benefits":["Some variations engage the core, arms, and shoulders.","Offer a chance to practise balance and coordination.","Encourage focus and awareness of body position.","Build confidence only with suitable preparation and guidance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"shoulderstand","name":"Shoulderstand","sanskrit":"Sarvangasana","type":"asana","level":"advanced","focus":"Inversions","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/inversions/shoulderstand.png","benefits":["Some variations engage the core, arms, and shoulders.","Offer a chance to practise balance and coordination.","Encourage focus and awareness of body position.","Build confidence only with suitable preparation and guidance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"plank-pose","name":"Plank Pose","sanskrit":"Phalakasana","type":"asana","level":"beginner","focus":"Core Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/core/plank-pose.png","benefits":["Engage abdominal and trunk muscles.","Practise controlled movement and stability.","Support awareness of posture and spinal alignment.","Challenge balance and coordination in some poses."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"boat-pose","name":"Boat Pose","sanskrit":"Navasana","type":"asana","level":"intermediate","focus":"Core Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/core/boat-pose.png","benefits":["Engage abdominal and trunk muscles.","Practise controlled movement and stability.","Support awareness of posture and spinal alignment.","Challenge balance and coordination in some poses."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"side-plank","name":"Side Plank","sanskrit":"Vasisthasana","type":"asana","level":"intermediate","focus":"Core Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/core/side-plank.png","benefits":["Engage abdominal and trunk muscles.","Practise controlled movement and stability.","Support awareness of posture and spinal alignment.","Challenge balance and coordination in some poses."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"cobra-pose","name":"Cobra Pose","sanskrit":"Bhujangasana","type":"asana","level":"beginner","focus":"Prone Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/prone/cobra-pose.png","benefits":["Some poses engage the back and other posterior-body muscles.","May involve the glutes and hamstrings.","Offer gentle opportunities to explore spinal movement."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"locust-pose","name":"Locust Pose","sanskrit":"Salabhasana","type":"asana","level":"intermediate","focus":"Prone Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/prone/locust-pose.png","benefits":["Some poses engage the back and other posterior-body muscles.","May involve the glutes and hamstrings.","Offer gentle opportunities to explore spinal movement."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"sphinx-pose","name":"Sphinx Pose","sanskrit":"Salamba Bhujangasana","type":"asana","level":"beginner","focus":"Prone Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/prone/sphinx-pose.png","benefits":["Some poses engage the back and other posterior-body muscles.","May involve the glutes and hamstrings.","Offer gentle opportunities to explore spinal movement."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"mountain-pose","name":"Mountain Pose","sanskrit":"Tadasana","type":"asana","level":"beginner","focus":"Standing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/standing/mountain-pose.png","benefits":["Engage the legs and lower body.","Practise balance, stability, and coordination.","Build awareness of posture and alignment.","Some flowing sequences can build stamina."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"warrior-ii","name":"Warrior II","sanskrit":"Virabhadrasana II","type":"asana","level":"beginner","focus":"Standing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/standing/warrior-ii.png","benefits":["Engage the legs and lower body.","Practise balance, stability, and coordination.","Build awareness of posture and alignment.","Some flowing sequences can build stamina."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"triangle-pose","name":"Triangle Pose","sanskrit":"Trikonasana","type":"asana","level":"intermediate","focus":"Standing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/standing/triangle-pose.png","benefits":["Engage the legs and lower body.","Practise balance, stability, and coordination.","Build awareness of posture and alignment.","Some flowing sequences can build stamina."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"bridge-pose","name":"Bridge Pose","sanskrit":"Setu Bandha Sarvangasana","type":"asana","level":"beginner","focus":"Backbends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/backbends/bridge-pose.png","benefits":["Explore comfortable spinal extension and mobility.","Some poses engage the back muscles.","Move the chest, shoulders, and front body through a range of motion.","Develop posture and movement awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"camel-pose","name":"Camel Pose","sanskrit":"Ustrasana","type":"asana","level":"intermediate","focus":"Backbends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/backbends/camel-pose.png","benefits":["Explore comfortable spinal extension and mobility.","Some poses engage the back muscles.","Move the chest, shoulders, and front body through a range of motion.","Develop posture and movement awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"wheel-pose","name":"Wheel Pose","sanskrit":"Urdhva Dhanurasana","type":"asana","level":"advanced","focus":"Backbends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/backbends/wheel-pose.png","benefits":["Explore comfortable spinal extension and mobility.","Some poses engage the back muscles.","Move the chest, shoulders, and front body through a range of motion.","Develop posture and movement awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"standing-forward-fold","name":"Standing Forward Fold","sanskrit":"Uttanasana","type":"asana","level":"beginner","focus":"Forward Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/forward-bends/standing-forward-fold.png","benefits":["May lengthen the hamstrings and other areas along the back of the body.","Explore hip movement and comfortable spinal motion.","Can offer a quieter focus and inward awareness.","Let flexibility develop gradually—never force a stretch."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"seated-forward-fold","name":"Seated Forward Fold","sanskrit":"Paschimottanasana","type":"asana","level":"beginner","focus":"Forward Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/forward-bends/seated-forward-fold.png","benefits":["May lengthen the hamstrings and other areas along the back of the body.","Explore hip movement and comfortable spinal motion.","Can offer a quieter focus and inward awareness.","Let flexibility develop gradually—never force a stretch."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"wide-legged-forward-fold","name":"Wide-Legged Forward Fold","sanskrit":"Prasarita Padottanasana","type":"asana","level":"intermediate","focus":"Forward Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/forward-bends/wide-legged-forward-fold.png","benefits":["May lengthen the hamstrings and other areas along the back of the body.","Explore hip movement and comfortable spinal motion.","Can offer a quieter focus and inward awareness.","Let flexibility develop gradually—never force a stretch."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"butterfly-pose","name":"Butterfly Pose","sanskrit":"Baddha Konasana","type":"asana","level":"beginner","focus":"Hip Openers","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/hip-openers/butterfly-pose.png","benefits":["Explore hip mobility and flexibility at a comfortable pace.","Move muscles around the hips through varied positions.","Adapt seated postures to support your own range of motion."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"pigeon-pose","name":"Pigeon Pose","sanskrit":"Eka Pada Rajakapotasana","type":"asana","level":"intermediate","focus":"Hip Openers","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/hip-openers/pigeon-pose.png","benefits":["Explore hip mobility and flexibility at a comfortable pace.","Move muscles around the hips through varied positions.","Adapt seated postures to support your own range of motion."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"low-lunge","name":"Low Lunge","sanskrit":"Anjaneyasana","type":"asana","level":"beginner","focus":"Hip Openers","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/hip-openers/low-lunge.png","benefits":["Explore hip mobility and flexibility at a comfortable pace.","Move muscles around the hips through varied positions.","Adapt seated postures to support your own range of motion."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"easy-pose","name":"Easy Pose","sanskrit":"Sukhasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/seated/easy-pose.png","benefits":["Explore hip and lower-body mobility.","Practise comfortable, upright spinal alignment.","Offer a steady base for pranayama or meditation when suitable.","Encourage relaxation and body awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"staff-pose","name":"Staff Pose","sanskrit":"Dandasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/seated/staff-pose.png","benefits":["Explore hip and lower-body mobility.","Practise comfortable, upright spinal alignment.","Offer a steady base for pranayama or meditation when suitable.","Encourage relaxation and body awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"hero-pose","name":"Hero Pose","sanskrit":"Virasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/seated/hero-pose.png","benefits":["Explore hip and lower-body mobility.","Practise comfortable, upright spinal alignment.","Offer a steady base for pranayama or meditation when suitable.","Encourage relaxation and body awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"seated-twist","name":"Seated Twist","sanskrit":"Ardha Matsyendrasana","type":"asana","level":"intermediate","focus":"Twists","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/twists/seated-twist.png","benefits":["Explore comfortable rotational movement through the spine.","Practise posture and body awareness.","Coordinate movement with an easy breath.","Some variations also move the shoulders or hips."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"supine-twist","name":"Supine Twist","sanskrit":"Supta Matsyendrasana","type":"asana","level":"beginner","focus":"Twists","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/twists/supine-twist.png","benefits":["Explore comfortable rotational movement through the spine.","Practise posture and body awareness.","Coordinate movement with an easy breath.","Some variations also move the shoulders or hips."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"revolved-chair","name":"Revolved Chair","sanskrit":"Parivrtta Utkatasana","type":"asana","level":"advanced","focus":"Twists","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/twists/revolved-chair.png","benefits":["Explore comfortable rotational movement through the spine.","Practise posture and body awareness.","Coordinate movement with an easy breath.","Some variations also move the shoulders or hips."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"gate-pose","name":"Gate Pose","sanskrit":"Parighasana","type":"asana","level":"intermediate","focus":"Lateral Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/lateral-bends/gate-pose.png","benefits":["Explore comfortable side-to-side spinal movement.","Lengthen the sides of the torso and rib area.","Engage the trunk to support the movement.","Build awareness of posture and balance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"extended-side-angle","name":"Extended Side Angle","sanskrit":"Utthita Parsvakonasana","type":"asana","level":"intermediate","focus":"Lateral Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/lateral-bends/extended-side-angle.png","benefits":["Explore comfortable side-to-side spinal movement.","Lengthen the sides of the torso and rib area.","Engage the trunk to support the movement.","Build awareness of posture and balance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"seated-side-bend","name":"Seated Side Bend","sanskrit":"Parsva Sukhasana","type":"asana","level":"beginner","focus":"Lateral Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/lateral-bends/seated-side-bend.png","benefits":["Explore comfortable side-to-side spinal movement.","Lengthen the sides of the torso and rib area.","Engage the trunk to support the movement.","Build awareness of posture and balance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"shavasana","name":"Corpse Pose","sanskrit":"Shavasana","type":"asana","level":"beginner","focus":"Rest & supine","img":"../images/asanas/rest-supine/shavasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Focus area proposed for lying-down rest poses: your own categories have no supine group yet."},
+{"id":"vajrasana","name":"Thunderbolt Pose","sanskrit":"Vajrasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/vajrasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"siddhasana","name":"Accomplished Pose","sanskrit":"Siddhasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/siddhasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"padmasana","name":"Lotus Pose","sanskrit":"Padmasana","type":"asana","level":"intermediate","focus":"Seated Asanas","img":"../images/asanas/seated/padmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"simhasana","name":"Lion Pose","sanskrit":"Simhasana","type":"asana","level":"intermediate","focus":"Seated Asanas","img":"../images/asanas/seated/simhasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Illustration compromise: the face is not drawn in this style, so the lion expression is missing."},
+{"id":"gomukhasana","name":"Cow Face Pose","sanskrit":"Gomukhasana","type":"asana","level":"intermediate","focus":"Hip Openers","img":"../images/asanas/hip-openers/gomukhasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"svastikasana","name":"Auspicious Pose","sanskrit":"Svastikasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/svastikasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"baddha-padmasana","name":"Bound Lotus Pose","sanskrit":"Baddha Padmasana","type":"asana","level":"advanced","focus":"Seated Asanas","img":"../images/asanas/seated/baddha-padmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"yoga-mudra","name":"Yoga Seal","sanskrit":"Yoga Mudra","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/yoga-mudra.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Illustration compromise: the arms are shown in the closest position this drawing style allows, not the full classic bind."},
+{"id":"mandukasana","name":"Frog Pose","sanskrit":"Mandukasana","type":"asana","level":"beginner","focus":"Forward Bends","img":"../images/asanas/forward-bends/mandukasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"kukkutasana","name":"Rooster Pose","sanskrit":"Kukkutasana","type":"asana","level":"advanced","focus":"Balancing Asanas","img":"../images/asanas/balancing/kukkutasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"mayurasana","name":"Peacock Pose","sanskrit":"Mayurasana","type":"asana","level":"advanced","focus":"Balancing Asanas","img":"../images/asanas/balancing/mayurasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"bakasana","name":"Crane Pose","sanskrit":"Bakasana","type":"asana","level":"intermediate","focus":"Balancing Asanas","img":"../images/asanas/balancing/bakasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"vrischikasana","name":"Scorpion Pose","sanskrit":"Vrischikasana","type":"asana","level":"advanced","focus":"Backbends","img":"../images/asanas/backbends/vrischikasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"kurmasana","name":"Tortoise Pose","sanskrit":"Kurmasana","type":"asana","level":"intermediate","focus":"Forward Bends","img":"../images/asanas/forward-bends/kurmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"supta-kurmasana","name":"Reclining Tortoise Pose","sanskrit":"Supta Kurmasana","type":"asana","level":"advanced","focus":"Forward Bends","img":"../images/asanas/forward-bends/supta-kurmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"dhanurasana","name":"Bow Pose","sanskrit":"Dhanurasana","type":"asana","level":"intermediate","focus":"Backbends","img":"../images/asanas/backbends/dhanurasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"vyaghrasana","name":"Tiger Pose","sanskrit":"Vyaghrasana","type":"asana","level":"beginner","focus":"Backbends","img":"../images/asanas/backbends/vyaghrasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"kraunchasana","name":"Heron Pose","sanskrit":"Kraunchasana","type":"asana","level":"intermediate","focus":"Hip Openers","img":"../images/asanas/hip-openers/kraunchasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"chandrasana","name":"Moon Pose","sanskrit":"Chandrasana","type":"asana","level":"intermediate","focus":"Backbends","img":"../images/asanas/backbends/chandrasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Name varies between schools: some use Chandrasana for a standing side bend, others for a backbend. Shown here as the backbend."},
+{"id":"markatasana","name":"Monkey Pose","sanskrit":"Markatasana","type":"asana","level":"beginner","focus":"Twists","img":"../images/asanas/twists/markatasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Name varies between schools: some teach Markatasana as a supine twist, others as a kneeling spinal movement. Shown here as a twist."},
+{"id":"shayita-paschimatana","name":"Reclining Forward Fold","sanskrit":"Shayita Paschimatana","type":"asana","level":"beginner","focus":"Forward Bends","img":"../images/asanas/forward-bends/shayita-paschimatana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Also written Supta Paschimottanasana."},
+{"id":"bhairavasana","name":"Bhairava's Pose","sanskrit":"Bhairavasana","type":"asana","level":"advanced","focus":"Hip Openers","img":"../images/asanas/hip-openers/bhairavasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Illustration compromise: the foot position is simplified compared with the classic pose."},
+{"id":"belly-breathing","name":"Belly Breathing","sanskrit":"Abdominal Breathing","type":"breathing","level":"beginner","focus":"Breath","img":"","instructions":"Sit comfortably or lie on your back. Place one hand on your belly. Breathe in slowly through the nose. Feel the belly rise outward. Breathe out slowly through the nose. Feel the belly gently fall.","dos":"The belly moves up and down. The chest stays mostly relaxed. Breathing feels easy and natural.","donts":"Don't chase the biggest possible breath; keep the movement gentle and the shoulders soft.","cautions":"If you feel dizzy or uncomfortable, stop and return to normal breathing.","benefits":["May help calm the nervous system.","May reduce stress and anxiety.","Encourages comfortable, steady breathing.","Promotes relaxation."],"source":"Your Breath & Practice page"},
+{"id":"rib-breathing","name":"Rib Breathing","sanskrit":"Thoracic Breathing","type":"breathing","level":"beginner","focus":"Breath","img":"","instructions":"Place both hands on the sides of your ribs. Inhale slowly through the nose. Notice the ribs gently expand sideways. Exhale slowly and comfortably. Feel the ribs softly move inward.","dos":"A gentle widening around the sides of the rib cage. A sense of space around the chest. An easy breath, without lifting the shoulders.","donts":"Don't strain or force a big breath, and don't let the shoulders rise.","cautions":"If you feel dizzy or uncomfortable, stop and return to normal breathing.","benefits":["Builds awareness of rib-cage movement.","Encourages comfortable, fuller breathing.","Supports awareness of an open, upright posture.","May feel gently energizing."],"source":"Your Breath & Practice page"},
+{"id":"full-yogic-breathing","name":"Full Yogic Breathing","sanskrit":"","type":"breathing","level":"intermediate","focus":"Breath","img":"","instructions":"Sit comfortably with your spine upright but relaxed. Inhale gently: belly softens, ribs widen, upper chest lifts slightly. Exhale gently: chest softens, ribs move inward, belly settles. Continue for 5-10 comfortable breaths, without holding or forcing the breath.","dos":"A gentle, continuous movement from belly through ribs to chest. The upper chest lifts only slightly. Shoulders stay relaxed.","donts":"Don't hold the breath, and don't try to fill the lungs to their maximum.","cautions":"If you feel dizzy or uncomfortable, stop and return to normal breathing.","benefits":["Builds awareness of the breath and torso movement.","Encourages smooth, comfortable breathing.","May support relaxation and reduce feelings of stress.","Can help settle attention and focus."],"source":"Your Breath & Practice page"},
+{"id":"warm-up-sequence","name":"Warm-up sequence","sanskrit":"movement names to fill","type":"warm-up","level":"to assign","focus":"Warm-up","img":"","instructions":"","dos":"","donts":"","cautions":"","benefits":[],"source":"Your warm-up draft page has five movement rows with no names yet"}
+];
+(function(){
+  var LEVELS=[["all","All levels"],["beginner","Beginner"],["intermediate","Intermediate"],["advanced","Advanced"],["to assign","To assign"]];
+  var TYPES=[["all","All types"],["asana","Asana"],["warm-up","Warm-up"],["breathing","Breathing"]];
+  var TYPE_LABEL={asana:"Asana","warm-up":"Warm-up",breathing:"Breathing"};
+  var LEVEL_LABEL={beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced","to assign":"To assign"};
+  var state={level:"all",type:"all",focus:"all",q:""};
+  var elGrid=document.getElementById("grid"),elCount=document.getElementById("count"),elNone=document.getElementById("none");
+  var elLevel=document.getElementById("f-level"),elType=document.getElementById("f-type"),elFocus=document.getElementById("f-focus"),elQ=document.getElementById("q");
+  var dlg=document.getElementById("detail");
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function sentences(s){return s.split(/(?<=\.)\s+/).filter(Boolean)}
+
+  function chips(host,list,key){
+    host.innerHTML=list.map(function(o){return '<button type="button" data-v="'+esc(o[0])+'" aria-pressed="'+(state[key]===o[0])+'">'+esc(o[1])+'</button>'}).join("");
+    host.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){state[key]=b.dataset.v;chips(host,list,key);render()});
+    });
+  }
+  var focuses=["all"].concat(ITEMS.map(function(i){return i.focus}).filter(function(v,ix,a){return a.indexOf(v)===ix}));
+  elFocus.innerHTML=focuses.map(function(f){return '<option value="'+esc(f)+'">'+(f==="all"?"All focus areas":esc(f))+'</option>'}).join("");
+  elFocus.addEventListener("change",function(){state.focus=elFocus.value;render()});
+  elQ.addEventListener("input",function(){state.q=elQ.value.trim().toLowerCase();render()});
+
+  function matches(i){
+    if(state.level!=="all"&&i.level!==state.level)return false;
+    if(state.type!=="all"&&i.type!==state.type)return false;
+    if(state.focus!=="all"&&i.focus!==state.focus)return false;
+    if(state.q){
+      var hay=(i.name+" "+i.sanskrit+" "+i.focus+" "+TYPE_LABEL[i.type]).toLowerCase();
+      if(hay.indexOf(state.q)<0)return false;
+    }
+    return true;
+  }
+  function filled(i){return ["instructions","dos","donts","cautions"].filter(function(k){return i[k]}).length}
+
+  function media(i){
+    if(i.img)return '<img src="'+esc(i.img)+'" alt="'+esc(i.name+(i.sanskrit?" ("+i.sanskrit+")":""))+'" loading="lazy" decoding="async">';
+    return '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4 17l5-5 4 4 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>image to come</span></div>';
+  }
+
+  function card(i){
+    var n=filled(i);
+    var meta=n===4?"Instructions, dos, don'ts and contradictions written":(n===0?"Fields to fill: instructions, dos, don'ts, contradictions":n+" of 4 fields written · the rest to fill");
+<html lang="en" data-theme="olive" data-pattern="dots">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image library · My Yoga Knowledge Base (draft)</title>
+<link rel="stylesheet" href="draft.css"><script src="draft.js"></script>
+<style>
+/* Slice 1 (issue #38): image library on top of the issue-35 draft design system. */
+.lib-bar{display:flex;flex-direction:column;gap:16px;margin:6px 0 4px}
+.lib-groups{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.lib-group{display:flex;flex-direction:column;gap:6px}
+.lib-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.chips button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+#f-focus{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+#f-focus:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lib-count{color:var(--muted);font-size:.9rem;margin:16px 0}
+.lib-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+.lib-item{display:flex;flex-direction:column;padding:0;text-align:left;font:inherit;color:inherit;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 60%),var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.lib-item:hover,.lib-item:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:var(--accent)}
+.lib-media{aspect-ratio:1;background:var(--soft);overflow:hidden}
+.lib-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}
+.lib-item:hover .lib-media img{transform:scale(1.04)}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.8rem;text-align:center;padding:16px;background-image:repeating-linear-gradient(45deg,transparent 0 10px,var(--pat) 10px 11px)}
+.ph svg{width:34px;height:34px;opacity:.55}
+.lib-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.lib-body h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+.lib-sk{margin:0;font-size:.8rem;color:var(--muted);font-style:italic}
+.lib-body .chips{gap:5px}
+.lib-meta{margin:2px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+.lib-none{border:2px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+.lib-none b{display:block;color:var(--ink);margin-bottom:4px}
+dialog#detail{width:min(960px,calc(100% - 28px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);box-shadow:var(--shadow-m);overflow:auto}
+dialog#detail::backdrop{background:rgba(34,40,26,.5);backdrop-filter:blur(3px)}
+.detail-inner{display:grid;grid-template-columns:.85fr 1.15fr}
+.detail-media{background:var(--soft);min-height:260px}
+.detail-media img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-media .ph{height:100%;min-height:260px}dialog#detail.no-img .detail-inner{grid-template-columns:1fr}dialog#detail.no-img .detail-media{display:none}
+.detail-body{padding:24px 26px 28px}
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.detail-close{border:1px solid var(--line);background:transparent;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:1.15rem;line-height:1;cursor:pointer;transition:background-color .2s,border-color .2s}
+.detail-close:hover{background:var(--soft);border-color:var(--accent)}
+.detail-body h2{margin:.35em 0 .1em;font-size:clamp(1.5rem,3vw,2rem)}
+.detail-sub{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.fields{margin:18px 0 0;display:grid;gap:14px}
+.field{border-top:1px solid var(--line);padding-top:12px}
+.field dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650;margin-bottom:6px}
+.field dd{margin:0;font-size:.94rem}
+.field dd ul,.field dd ol{margin:0;padding-left:20px;color:var(--ink)}
+.field dd li{margin-bottom:4px}
+.tofill{color:var(--muted);font-style:italic;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;display:inline-block}
+.detail-note{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.detail-ref{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.detail-ref code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:2px 7px;border-radius:6px;font-size:.8rem;color:var(--ink)}
+.benefits{margin-top:16px}
+.benefits h4{margin:0 0 6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.benefits ul{margin:0;padding-left:20px;font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.detail-inner{grid-template-columns:1fr}.detail-media{min-height:0;max-height:300px}.detail-body{padding:20px}.lib-groups{gap:16px}}
+@media(max-width:420px){.lib-grid{grid-template-columns:1fr 1fr;gap:12px}.lib-body{padding:11px 12px 13px}.lib-body h3{font-size:.94rem}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M19.8 3.2C11.3 3.5 5.2 6.2 4.1 11.6c-.6 2.8 1.3 5.1 4 5.1 5.2 0 9.9-6.1 11.7-13.5ZM4.3 20.8c1.9-6.2 5.6-10.1 11.5-13.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></span><span>My Yoga Knowledge Base</span></a><nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="beginner.html">Beginner</a><a href="intermediate.html">Intermediate</a><a href="advanced.html">Advanced</a><a href="warm-up.html">Warm-up</a><a href="research.html">Research / Theory</a><a href="gallery.html" aria-current="page">Image library</a><a href="practice.html">Daily practice</a></nav></header>
+<main>
+<div class="wrap">
+<div class="crumbs"><a href="index.html">Home</a> / Image library</div>
+<div class="page-head"><span class="eyebrow">Slice 1 · Image library · issue #38</span>
+<h1>The image <em>library</em></h1>
+<p class="lead">Every asana, warm-up and breathing technique in one gallery. One image per item, tagged so a procedure or a step can point at it instead of holding its own copy.</p></div>
+<div class="note-banner">Draft for review, issue #38. Seeded from what your site already has: the 33 asana photos under <i>images/asanas</i>, and the three breathing techniques written on your Breath &amp; Practice page. <b>Level tags are proposed</b>, so you can see the filtering work; they all come from one list and are easy to change. Instructions, dos, don'ts and contradictions read <i>to fill</i> wherever your notes don't have them yet.</div>
+</div>
+<section class="section wrap">
+<div class="lib-bar">
+<label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search by name, e.g. tree, twist, breathing" aria-label="Search the library by name"></label>
+<div class="lib-groups">
+<div class="lib-group"><span class="lib-label">Level</span><div class="chips" id="f-level" role="group" aria-label="Filter by level"></div></div>
+<div class="lib-group"><span class="lib-label">Type</span><div class="chips" id="f-type" role="group" aria-label="Filter by type"></div></div>
+<div class="lib-group"><span class="lib-label">Focus</span><select id="f-focus" aria-label="Filter by body focus"></select></div>
+</div>
+</div>
+<p class="lib-count" id="count" aria-live="polite"></p>
+<div class="lib-grid" id="grid"></div>
+<div class="lib-none" id="none" hidden><b>Nothing matches those filters</b>Try another level or type, or clear the filters.</div>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="d-name">
+<div class="detail-inner">
+<div class="detail-media" id="d-media"></div>
+<div class="detail-body">
+<div class="detail-top"><span class="eyebrow" id="d-type"></span><button class="detail-close" id="d-close" aria-label="Close">×</button></div>
+<h2 id="d-name"></h2>
+<p class="detail-sub" id="d-sub"></p>
+<div class="chips" id="d-chips"></div>
+<p class="detail-note" id="d-note" hidden></p>
+<dl class="fields" id="d-fields"></dl>
+<div class="benefits" id="d-benefits"></div>
+<p class="detail-ref" id="d-ref"></p>
+</div>
+</div>
+</dialog>
+<footer class="site-footer wrap"><span>Draft for review, issue #38. Not the live site.</span><span>One image, many exercises. Learn thoughtfully.</span></footer>
+<script>
+const ITEMS=[
+{"id":"tree-pose","name":"Tree Pose","sanskrit":"Vrksasana","type":"asana","level":"beginner","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/tree-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"dancer-pose","name":"Dancer Pose","sanskrit":"Natarajasana","type":"asana","level":"intermediate","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/dancer-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"eagle-pose","name":"Eagle Pose","sanskrit":"Garudasana","type":"asana","level":"intermediate","focus":"Balancing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/balancing/eagle-pose.png","benefits":["Practise balance, coordination, and stability.","Engage the legs and core.","Build concentration and body awareness.","Develop confidence through gradual practice."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"downward-facing-dog","name":"Downward-Facing Dog","sanskrit":"Adho Mukha Svanasana","type":"asana","level":"beginner","focus":"Inversions","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/inversions/downward-facing-dog.png","benefits":["Some variations engage the core, arms, and shoulders.","Offer a chance to practise balance and coordination.","Encourage focus and awareness of body position.","Build confidence only with suitable preparation and guidance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"legs-up-the-wall","name":"Legs-Up-the-Wall","sanskrit":"Viparita Karani","type":"asana","level":"beginner","focus":"Inversions","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/inversions/legs-up-the-wall.png","benefits":["Some variations engage the core, arms, and shoulders.","Offer a chance to practise balance and coordination.","Encourage focus and awareness of body position.","Build confidence only with suitable preparation and guidance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"shoulderstand","name":"Shoulderstand","sanskrit":"Sarvangasana","type":"asana","level":"advanced","focus":"Inversions","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/inversions/shoulderstand.png","benefits":["Some variations engage the core, arms, and shoulders.","Offer a chance to practise balance and coordination.","Encourage focus and awareness of body position.","Build confidence only with suitable preparation and guidance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"plank-pose","name":"Plank Pose","sanskrit":"Phalakasana","type":"asana","level":"beginner","focus":"Core Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/core/plank-pose.png","benefits":["Engage abdominal and trunk muscles.","Practise controlled movement and stability.","Support awareness of posture and spinal alignment.","Challenge balance and coordination in some poses."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"boat-pose","name":"Boat Pose","sanskrit":"Navasana","type":"asana","level":"intermediate","focus":"Core Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/core/boat-pose.png","benefits":["Engage abdominal and trunk muscles.","Practise controlled movement and stability.","Support awareness of posture and spinal alignment.","Challenge balance and coordination in some poses."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"side-plank","name":"Side Plank","sanskrit":"Vasisthasana","type":"asana","level":"intermediate","focus":"Core Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/core/side-plank.png","benefits":["Engage abdominal and trunk muscles.","Practise controlled movement and stability.","Support awareness of posture and spinal alignment.","Challenge balance and coordination in some poses."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"cobra-pose","name":"Cobra Pose","sanskrit":"Bhujangasana","type":"asana","level":"beginner","focus":"Prone Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/prone/cobra-pose.png","benefits":["Some poses engage the back and other posterior-body muscles.","May involve the glutes and hamstrings.","Offer gentle opportunities to explore spinal movement."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"locust-pose","name":"Locust Pose","sanskrit":"Salabhasana","type":"asana","level":"intermediate","focus":"Prone Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/prone/locust-pose.png","benefits":["Some poses engage the back and other posterior-body muscles.","May involve the glutes and hamstrings.","Offer gentle opportunities to explore spinal movement."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"sphinx-pose","name":"Sphinx Pose","sanskrit":"Salamba Bhujangasana","type":"asana","level":"beginner","focus":"Prone Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/prone/sphinx-pose.png","benefits":["Some poses engage the back and other posterior-body muscles.","May involve the glutes and hamstrings.","Offer gentle opportunities to explore spinal movement."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"mountain-pose","name":"Mountain Pose","sanskrit":"Tadasana","type":"asana","level":"beginner","focus":"Standing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/standing/mountain-pose.png","benefits":["Engage the legs and lower body.","Practise balance, stability, and coordination.","Build awareness of posture and alignment.","Some flowing sequences can build stamina."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"warrior-ii","name":"Warrior II","sanskrit":"Virabhadrasana II","type":"asana","level":"beginner","focus":"Standing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/standing/warrior-ii.png","benefits":["Engage the legs and lower body.","Practise balance, stability, and coordination.","Build awareness of posture and alignment.","Some flowing sequences can build stamina."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"triangle-pose","name":"Triangle Pose","sanskrit":"Trikonasana","type":"asana","level":"intermediate","focus":"Standing Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/standing/triangle-pose.png","benefits":["Engage the legs and lower body.","Practise balance, stability, and coordination.","Build awareness of posture and alignment.","Some flowing sequences can build stamina."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"bridge-pose","name":"Bridge Pose","sanskrit":"Setu Bandha Sarvangasana","type":"asana","level":"beginner","focus":"Backbends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/backbends/bridge-pose.png","benefits":["Explore comfortable spinal extension and mobility.","Some poses engage the back muscles.","Move the chest, shoulders, and front body through a range of motion.","Develop posture and movement awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"camel-pose","name":"Camel Pose","sanskrit":"Ustrasana","type":"asana","level":"intermediate","focus":"Backbends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/backbends/camel-pose.png","benefits":["Explore comfortable spinal extension and mobility.","Some poses engage the back muscles.","Move the chest, shoulders, and front body through a range of motion.","Develop posture and movement awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"wheel-pose","name":"Wheel Pose","sanskrit":"Urdhva Dhanurasana","type":"asana","level":"advanced","focus":"Backbends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/backbends/wheel-pose.png","benefits":["Explore comfortable spinal extension and mobility.","Some poses engage the back muscles.","Move the chest, shoulders, and front body through a range of motion.","Develop posture and movement awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"standing-forward-fold","name":"Standing Forward Fold","sanskrit":"Uttanasana","type":"asana","level":"beginner","focus":"Forward Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/forward-bends/standing-forward-fold.png","benefits":["May lengthen the hamstrings and other areas along the back of the body.","Explore hip movement and comfortable spinal motion.","Can offer a quieter focus and inward awareness.","Let flexibility develop gradually—never force a stretch."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"seated-forward-fold","name":"Seated Forward Fold","sanskrit":"Paschimottanasana","type":"asana","level":"beginner","focus":"Forward Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/forward-bends/seated-forward-fold.png","benefits":["May lengthen the hamstrings and other areas along the back of the body.","Explore hip movement and comfortable spinal motion.","Can offer a quieter focus and inward awareness.","Let flexibility develop gradually—never force a stretch."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"wide-legged-forward-fold","name":"Wide-Legged Forward Fold","sanskrit":"Prasarita Padottanasana","type":"asana","level":"intermediate","focus":"Forward Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/forward-bends/wide-legged-forward-fold.png","benefits":["May lengthen the hamstrings and other areas along the back of the body.","Explore hip movement and comfortable spinal motion.","Can offer a quieter focus and inward awareness.","Let flexibility develop gradually—never force a stretch."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"butterfly-pose","name":"Butterfly Pose","sanskrit":"Baddha Konasana","type":"asana","level":"beginner","focus":"Hip Openers","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/hip-openers/butterfly-pose.png","benefits":["Explore hip mobility and flexibility at a comfortable pace.","Move muscles around the hips through varied positions.","Adapt seated postures to support your own range of motion."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"pigeon-pose","name":"Pigeon Pose","sanskrit":"Eka Pada Rajakapotasana","type":"asana","level":"intermediate","focus":"Hip Openers","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/hip-openers/pigeon-pose.png","benefits":["Explore hip mobility and flexibility at a comfortable pace.","Move muscles around the hips through varied positions.","Adapt seated postures to support your own range of motion."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"low-lunge","name":"Low Lunge","sanskrit":"Anjaneyasana","type":"asana","level":"beginner","focus":"Hip Openers","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/hip-openers/low-lunge.png","benefits":["Explore hip mobility and flexibility at a comfortable pace.","Move muscles around the hips through varied positions.","Adapt seated postures to support your own range of motion."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"easy-pose","name":"Easy Pose","sanskrit":"Sukhasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/seated/easy-pose.png","benefits":["Explore hip and lower-body mobility.","Practise comfortable, upright spinal alignment.","Offer a steady base for pranayama or meditation when suitable.","Encourage relaxation and body awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"staff-pose","name":"Staff Pose","sanskrit":"Dandasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/seated/staff-pose.png","benefits":["Explore hip and lower-body mobility.","Practise comfortable, upright spinal alignment.","Offer a steady base for pranayama or meditation when suitable.","Encourage relaxation and body awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"hero-pose","name":"Hero Pose","sanskrit":"Virasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/seated/hero-pose.png","benefits":["Explore hip and lower-body mobility.","Practise comfortable, upright spinal alignment.","Offer a steady base for pranayama or meditation when suitable.","Encourage relaxation and body awareness."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"seated-twist","name":"Seated Twist","sanskrit":"Ardha Matsyendrasana","type":"asana","level":"intermediate","focus":"Twists","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/twists/seated-twist.png","benefits":["Explore comfortable rotational movement through the spine.","Practise posture and body awareness.","Coordinate movement with an easy breath.","Some variations also move the shoulders or hips."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"supine-twist","name":"Supine Twist","sanskrit":"Supta Matsyendrasana","type":"asana","level":"beginner","focus":"Twists","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/twists/supine-twist.png","benefits":["Explore comfortable rotational movement through the spine.","Practise posture and body awareness.","Coordinate movement with an easy breath.","Some variations also move the shoulders or hips."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"revolved-chair","name":"Revolved Chair","sanskrit":"Parivrtta Utkatasana","type":"asana","level":"advanced","focus":"Twists","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/twists/revolved-chair.png","benefits":["Explore comfortable rotational movement through the spine.","Practise posture and body awareness.","Coordinate movement with an easy breath.","Some variations also move the shoulders or hips."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"gate-pose","name":"Gate Pose","sanskrit":"Parighasana","type":"asana","level":"intermediate","focus":"Lateral Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/lateral-bends/gate-pose.png","benefits":["Explore comfortable side-to-side spinal movement.","Lengthen the sides of the torso and rib area.","Engage the trunk to support the movement.","Build awareness of posture and balance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"extended-side-angle","name":"Extended Side Angle","sanskrit":"Utthita Parsvakonasana","type":"asana","level":"intermediate","focus":"Lateral Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/lateral-bends/extended-side-angle.png","benefits":["Explore comfortable side-to-side spinal movement.","Lengthen the sides of the torso and rib area.","Engage the trunk to support the movement.","Build awareness of posture and balance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"seated-side-bend","name":"Seated Side Bend","sanskrit":"Parsva Sukhasana","type":"asana","level":"beginner","focus":"Lateral Bends","img":"https://veejaync.github.io/myyoga-knowledge-base/images/asanas/lateral-bends/seated-side-bend.png","benefits":["Explore comfortable side-to-side spinal movement.","Lengthen the sides of the torso and rib area.","Engage the trunk to support the movement.","Build awareness of posture and balance."],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"shavasana","name":"Corpse Pose","sanskrit":"Shavasana","type":"asana","level":"beginner","focus":"Rest & supine","img":"../images/asanas/rest-supine/shavasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Focus area proposed for lying-down rest poses: your own categories have no supine group yet."},
+{"id":"vajrasana","name":"Thunderbolt Pose","sanskrit":"Vajrasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/vajrasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"siddhasana","name":"Accomplished Pose","sanskrit":"Siddhasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/siddhasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"padmasana","name":"Lotus Pose","sanskrit":"Padmasana","type":"asana","level":"intermediate","focus":"Seated Asanas","img":"../images/asanas/seated/padmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"simhasana","name":"Lion Pose","sanskrit":"Simhasana","type":"asana","level":"intermediate","focus":"Seated Asanas","img":"../images/asanas/seated/simhasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Illustration compromise: the face is not drawn in this style, so the lion expression is missing."},
+{"id":"gomukhasana","name":"Cow Face Pose","sanskrit":"Gomukhasana","type":"asana","level":"intermediate","focus":"Hip Openers","img":"../images/asanas/hip-openers/gomukhasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"svastikasana","name":"Auspicious Pose","sanskrit":"Svastikasana","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/svastikasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"baddha-padmasana","name":"Bound Lotus Pose","sanskrit":"Baddha Padmasana","type":"asana","level":"advanced","focus":"Seated Asanas","img":"../images/asanas/seated/baddha-padmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"yoga-mudra","name":"Yoga Seal","sanskrit":"Yoga Mudra","type":"asana","level":"beginner","focus":"Seated Asanas","img":"../images/asanas/seated/yoga-mudra.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Illustration compromise: the arms are shown in the closest position this drawing style allows, not the full classic bind."},
+{"id":"mandukasana","name":"Frog Pose","sanskrit":"Mandukasana","type":"asana","level":"beginner","focus":"Forward Bends","img":"../images/asanas/forward-bends/mandukasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"kukkutasana","name":"Rooster Pose","sanskrit":"Kukkutasana","type":"asana","level":"advanced","focus":"Balancing Asanas","img":"../images/asanas/balancing/kukkutasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"mayurasana","name":"Peacock Pose","sanskrit":"Mayurasana","type":"asana","level":"advanced","focus":"Balancing Asanas","img":"../images/asanas/balancing/mayurasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"bakasana","name":"Crane Pose","sanskrit":"Bakasana","type":"asana","level":"intermediate","focus":"Balancing Asanas","img":"../images/asanas/balancing/bakasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"vrischikasana","name":"Scorpion Pose","sanskrit":"Vrischikasana","type":"asana","level":"advanced","focus":"Backbends","img":"../images/asanas/backbends/vrischikasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"kurmasana","name":"Tortoise Pose","sanskrit":"Kurmasana","type":"asana","level":"intermediate","focus":"Forward Bends","img":"../images/asanas/forward-bends/kurmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"supta-kurmasana","name":"Reclining Tortoise Pose","sanskrit":"Supta Kurmasana","type":"asana","level":"advanced","focus":"Forward Bends","img":"../images/asanas/forward-bends/supta-kurmasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"dhanurasana","name":"Bow Pose","sanskrit":"Dhanurasana","type":"asana","level":"intermediate","focus":"Backbends","img":"../images/asanas/backbends/dhanurasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"vyaghrasana","name":"Tiger Pose","sanskrit":"Vyaghrasana","type":"asana","level":"beginner","focus":"Backbends","img":"../images/asanas/backbends/vyaghrasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"kraunchasana","name":"Heron Pose","sanskrit":"Kraunchasana","type":"asana","level":"intermediate","focus":"Hip Openers","img":"../images/asanas/hip-openers/kraunchasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":""},
+{"id":"chandrasana","name":"Moon Pose","sanskrit":"Chandrasana","type":"asana","level":"intermediate","focus":"Backbends","img":"../images/asanas/backbends/chandrasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Name varies between schools: some use Chandrasana for a standing side bend, others for a backbend. Shown here as the backbend."},
+{"id":"markatasana","name":"Monkey Pose","sanskrit":"Markatasana","type":"asana","level":"beginner","focus":"Twists","img":"../images/asanas/twists/markatasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Name varies between schools: some teach Markatasana as a supine twist, others as a kneeling spinal movement. Shown here as a twist."},
+{"id":"shayita-paschimatana","name":"Reclining Forward Fold","sanskrit":"Shayita Paschimatana","type":"asana","level":"beginner","focus":"Forward Bends","img":"../images/asanas/forward-bends/shayita-paschimatana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Also written Supta Paschimottanasana."},
+{"id":"bhairavasana","name":"Bhairava's Pose","sanskrit":"Bhairavasana","type":"asana","level":"advanced","focus":"Hip Openers","img":"../images/asanas/hip-openers/bhairavasana.png","benefits":[],"instructions":"","dos":"","donts":"","cautions":"","note":"Illustration compromise: the foot position is simplified compared with the classic pose."},
+{"id":"belly-breathing","name":"Belly Breathing","sanskrit":"Abdominal Breathing","type":"breathing","level":"beginner","focus":"Breath","img":"","instructions":"Sit comfortably or lie on your back. Place one hand on your belly. Breathe in slowly through the nose. Feel the belly rise outward. Breathe out slowly through the nose. Feel the belly gently fall.","dos":"The belly moves up and down. The chest stays mostly relaxed. Breathing feels easy and natural.","donts":"Don't chase the biggest possible breath; keep the movement gentle and the shoulders soft.","cautions":"If you feel dizzy or uncomfortable, stop and return to normal breathing.","benefits":["May help calm the nervous system.","May reduce stress and anxiety.","Encourages comfortable, steady breathing.","Promotes relaxation."],"source":"Your Breath & Practice page"},
+{"id":"rib-breathing","name":"Rib Breathing","sanskrit":"Thoracic Breathing","type":"breathing","level":"beginner","focus":"Breath","img":"","instructions":"Place both hands on the sides of your ribs. Inhale slowly through the nose. Notice the ribs gently expand sideways. Exhale slowly and comfortably. Feel the ribs softly move inward.","dos":"A gentle widening around the sides of the rib cage. A sense of space around the chest. An easy breath, without lifting the shoulders.","donts":"Don't strain or force a big breath, and don't let the shoulders rise.","cautions":"If you feel dizzy or uncomfortable, stop and return to normal breathing.","benefits":["Builds awareness of rib-cage movement.","Encourages comfortable, fuller breathing.","Supports awareness of an open, upright posture.","May feel gently energizing."],"source":"Your Breath & Practice page"},
+{"id":"full-yogic-breathing","name":"Full Yogic Breathing","sanskrit":"","type":"breathing","level":"intermediate","focus":"Breath","img":"","instructions":"Sit comfortably with your spine upright but relaxed. Inhale gently: belly softens, ribs widen, upper chest lifts slightly. Exhale gently: chest softens, ribs move inward, belly settles. Continue for 5-10 comfortable breaths, without holding or forcing the breath.","dos":"A gentle, continuous movement from belly through ribs to chest. The upper chest lifts only slightly. Shoulders stay relaxed.","donts":"Don't hold the breath, and don't try to fill the lungs to their maximum.","cautions":"If you feel dizzy or uncomfortable, stop and return to normal breathing.","benefits":["Builds awareness of the breath and torso movement.","Encourages smooth, comfortable breathing.","May support relaxation and reduce feelings of stress.","Can help settle attention and focus."],"source":"Your Breath & Practice page"},
+{"id":"warm-up-sequence","name":"Warm-up sequence","sanskrit":"movement names to fill","type":"warm-up","level":"to assign","focus":"Warm-up","img":"","instructions":"","dos":"","donts":"","cautions":"","benefits":[],"source":"Your warm-up draft page has five movement rows with no names yet"}
+];
+(function(){
+  var LEVELS=[["all","All levels"],["beginner","Beginner"],["intermediate","Intermediate"],["advanced","Advanced"],["to assign","To assign"]];
+  var TYPES=[["all","All types"],["asana","Asana"],["warm-up","Warm-up"],["breathing","Breathing"]];
+  var TYPE_LABEL={asana:"Asana","warm-up":"Warm-up",breathing:"Breathing"};
+  var LEVEL_LABEL={beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced","to assign":"To assign"};
+  var state={level:"all",type:"all",focus:"all",q:""};
+  var elGrid=document.getElementById("grid"),elCount=document.getElementById("count"),elNone=document.getElementById("none");
+  var elLevel=document.getElementById("f-level"),elType=document.getElementById("f-type"),elFocus=document.getElementById("f-focus"),elQ=document.getElementById("q");
+  var dlg=document.getElementById("detail");
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function sentences(s){return s.split(/(?<=\.)\s+/).filter(Boolean)}
+
+  function chips(host,list,key){
+    host.innerHTML=list.map(function(o){return '<button type="button" data-v="'+esc(o[0])+'" aria-pressed="'+(state[key]===o[0])+'">'+esc(o[1])+'</button>'}).join("");
+    host.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){state[key]=b.dataset.v;chips(host,list,key);render()});
+    });
+  }
+  var focuses=["all"].concat(ITEMS.map(function(i){return i.focus}).filter(function(v,ix,a){return a.indexOf(v)===ix}));
+  elFocus.innerHTML=focuses.map(function(f){return '<option value="'+esc(f)+'">'+(f==="all"?"All focus areas":esc(f))+'</option>'}).join("");
+  elFocus.addEventListener("change",function(){state.focus=elFocus.value;render()});
+  elQ.addEventListener("input",function(){state.q=elQ.value.trim().toLowerCase();render()});
+
+  function matches(i){
+    if(state.level!=="all"&&i.level!==state.level)return false;
+    if(state.type!=="all"&&i.type!==state.type)return false;
+    if(state.focus!=="all"&&i.focus!==state.focus)return false;
+    if(state.q){
+      var hay=(i.name+" "+i.sanskrit+" "+i.focus+" "+TYPE_LABEL[i.type]).toLowerCase();
+      if(hay.indexOf(state.q)<0)return false;
+    }
+    return true;
+  }
+  function filled(i){return ["instructions","dos","donts","cautions"].filter(function(k){return i[k]}).length}
+
+  function media(i){
+    if(i.img)return '<img src="'+esc(i.img)+'" alt="'+esc(i.name+(i.sanskrit?" ("+i.sanskrit+")":""))+'" loading="lazy" decoding="async">';
+    return '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4 17l5-5 4 4 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>image to come</span></div>';
+  }
+
+  function card(i){
+<html lang="en" data-theme="olive" data-pattern="dots">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image library · My Yoga Knowledge Base (draft)</title>
+<link rel="stylesheet" href="draft.css"><script src="draft.js"></script>
+<style>
+/* Slice 1 (issue #38): image library on top of the issue-35 draft design system. */
+.lib-bar{display:flex;flex-direction:column;gap:16px;margin:6px 0 4px}
+.lib-groups{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.lib-group{display:flex;flex-direction:column;gap:6px}
+.lib-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.chips button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+#f-focus{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+#f-focus:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lib-count{color:var(--muted);font-size:.9rem;margin:16px 0}
+.lib-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+.lib-item{display:flex;flex-direction:column;padding:0;text-align:left;font:inherit;color:inherit;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 60%),var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.lib-item:hover,.lib-item:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-m);border-color:var(--accent)}
+.lib-media{aspect-ratio:1;background:var(--soft);overflow:hidden}
+.lib-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease}
+.lib-item:hover .lib-media img{transform:scale(1.04)}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.8rem;text-align:center;padding:16px;background-image:repeating-linear-gradient(45deg,transparent 0 10px,var(--pat) 10px 11px)}
+.ph svg{width:34px;height:34px;opacity:.55}
+.lib-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.lib-body h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+.lib-sk{margin:0;font-size:.8rem;color:var(--muted);font-style:italic}
+.lib-body .chips{gap:5px}
+.lib-meta{margin:2px 0 0;font-size:.76rem;color:var(--muted);line-height:1.45}
+.lib-none{border:2px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+.lib-none b{display:block;color:var(--ink);margin-bottom:4px}
+dialog#detail{width:min(960px,calc(100% - 28px));max-height:90vh;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);box-shadow:var(--shadow-m);overflow:auto}
+dialog#detail::backdrop{background:rgba(34,40,26,.5);backdrop-filter:blur(3px)}
+.detail-inner{display:grid;grid-template-columns:.85fr 1.15fr}
+.detail-media{background:var(--soft);min-height:260px}
+.detail-media img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-media .ph{height:100%;min-height:260px}dialog#detail.no-img .detail-inner{grid-template-columns:1fr}dialog#detail.no-img .detail-media{display:none}
+.detail-body{padding:24px 26px 28px}
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.detail-close{border:1px solid var(--line);background:transparent;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:1.15rem;line-height:1;cursor:pointer;transition:background-color .2s,border-color .2s}
+.detail-close:hover{background:var(--soft);border-color:var(--accent)}
+.detail-body h2{margin:.35em 0 .1em;font-size:clamp(1.5rem,3vw,2rem)}
+.detail-sub{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.fields{margin:18px 0 0;display:grid;gap:14px}
+.field{border-top:1px solid var(--line);padding-top:12px}
+.field dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650;margin-bottom:6px}
+.field dd{margin:0;font-size:.94rem}
+.field dd ul,.field dd ol{margin:0;padding-left:20px;color:var(--ink)}
+.field dd li{margin-bottom:4px}
+.tofill{color:var(--muted);font-style:italic;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;display:inline-block}
+.detail-note{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.detail-ref{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.detail-ref code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:2px 7px;border-radius:6px;font-size:.8rem;color:var(--ink)}
+.benefits{margin-top:16px}
+.benefits h4{margin:0 0 6px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.benefits ul{margin:0;padding-left:20px;font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.detail-inner{grid-template-columns:1fr}.detail-media{min-height:0;max-height:300px}.detail-body{padding:20px}.lib-groups{gap:16px}}
+@media(max-width:420px){.lib-grid{grid-template-columns:1fr 1fr;gap:12px}.lib-body{padding:11px 12px 13px}.lib-body h3{font-size:.94rem}}
+</style></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M19.8 3.2C11.3 3.5 5.2 6.2 4.1 11.6c-.6 2.8 1.3 5.1 4 5.1 5.2 0 9.9-6.1 11.7-13.5ZM4.3 20.8c1.9-6.2 5.6-10.1 11.5-13.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></span><span>My Yoga Knowledge Base</span></a><nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="beginner.html">Beginner</a><a href="intermediate.html">Intermediate</a><a href="advanced.html">Advanced</a><a href="warm-up.html">Warm-up</a><a href="research.html">Research / Theory</a><a href="gallery.html" aria-current="page">Image library</a><a href="practice.html">Daily practice</a></nav></header>
 <main>
 <div class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / Image library</div>
