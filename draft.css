@@ -173,11 +173,11 @@ td.fill{color:var(--muted);font-style:italic}
 @media (max-width:760px){.ref-nav{justify-content:flex-start;padding:6px 12px;font-size:.8rem}.ref-nav .ref-lbl{display:none}}
 /* Keep the two nav rows on one line each on narrow screens: they scroll sideways */
 @media (max-width:900px){
-  .site-header{flex-wrap:nowrap;gap:10px}
-  .site-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .site-header{flex-wrap:wrap;gap:6px;padding-block:8px}
+  .site-nav{flex:1 1 100%;display:grid;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;overflow-x:auto;max-width:100%;scrollbar-width:none}
   .site-nav::-webkit-scrollbar,.ref-nav::-webkit-scrollbar{display:none}
   .site-nav a{white-space:nowrap}
-  .ref-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .ref-nav{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:start;overflow-x:auto;scrollbar-width:none}
   .ref-nav a{white-space:nowrap}
 }
 @media (max-width:560px){.brand>span:last-child{display:none}}
