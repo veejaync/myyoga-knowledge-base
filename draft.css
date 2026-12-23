@@ -181,6 +181,9 @@ td.fill{color:var(--muted);font-style:italic}
   .ref-nav a{white-space:nowrap}
 }
 @media (max-width:560px){.brand>span:last-child{display:none}}
+/* The carried pages also load styles.css, which hides the first nav link below 430px.
+   Same specificity, later file, so this keeps Home visible. */
+.site-nav a:first-child{display:block}
 /* Pages carried from the original site keep their own content styles (styles.css) */
 .legacy-head{padding-top:26px}
 .legacy-body{padding-bottom:10px}
