@@ -83,6 +83,63 @@
   .chip.draft{background:transparent!important;color:inherit!important;border:1px solid #555!important}
   .pose-src a{color:inherit}
 }
+/* Issue #48: a separate daily set for each level, an All three view, and one print
+   sheet per level. Additive: the #40 styles above still own the cards and slots. */
+.bup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bup-actions button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.bup-actions button:hover{border-color:var(--accent)}
+.bup-actions button.primary{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+body.view-single #view-all{display:none}
+body.view-all #view-single{display:none}
+.level-set{padding:6px 0 2px}
+.level-set + .level-set{margin-top:40px;border-top:1px solid var(--line);padding-top:30px}
+.level-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 8px}
+.level-head h2{margin:0;font-size:clamp(1.5rem,3vw,2.1rem)}
+.level-when{margin:0;color:var(--muted);font-size:.92rem;flex:1 1 auto}
+.sheet-print{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
+.sheet-print:hover{border-color:var(--accent)}
+.level-meta{margin:0 0 12px;padding:12px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:.9rem;color:var(--muted);line-height:1.6}
+.level-meta b{color:var(--ink)}
+.level-gaps{margin:0 0 6px;padding:12px 16px 12px 30px;border-radius:14px;border:1px dashed var(--line);background:var(--soft);color:var(--muted);font-size:.88rem;display:grid;gap:6px;line-height:1.55}
+.level-gaps li b{color:var(--ink)}
+.days-all{display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
+.days-all h3{margin:0 0 8px;font-size:1rem;letter-spacing:-.01em}
+.days-all .day{grid-template-columns:1fr;gap:6px}
+.days-all .day-when{font-size:.84rem}
+.print-head{display:none}
+@media(max-width:900px){.days-all{grid-template-columns:1fr}}
+@media print{
+  body.print-one #view-single,body.print-all #view-single{display:none!important}
+  body.print-one #view-all,body.print-all #view-all{display:block!important}
+  body.print-one.print-beginner .level-set:not([data-level="beginner"]),
+  body.print-one.print-intermediate .level-set:not([data-level="intermediate"]),
+  body.print-one.print-advanced .level-set:not([data-level="advanced"]){display:none!important}
+  body.print-all .level-set{break-before:page;page-break-before:always}
+  body.print-all .level-set:first-child{break-before:auto;page-break-before:auto}
+  .level-set + .level-set{margin-top:0;border-top:0;padding-top:0}
+  .ref-nav,.page-head,.bup-warn{display:none!important}
+  .print-head{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#555;margin:0 0 8px;font-weight:700}
+  .bup-grid,.bup-grid.single{gap:10px;grid-template-columns:1fr}
+  .slot{padding:14px 0 2px;margin-top:14px}
+  .slot-head{margin-bottom:9px;break-after:avoid;page-break-after:avoid}
+  .level-head{break-after:avoid;page-break-after:avoid}
+  .pose,.pose.wide{display:grid;grid-template-columns:150px 1fr;align-items:stretch}
+  .pose-media{aspect-ratio:auto;max-height:none;min-height:100%}
+  .pose-body{padding:10px 12px;gap:6px}
+  .pose-body h3{font-size:.95rem}
+  .pf dt{font-size:.6rem;margin-bottom:2px}
+  .pf dd{font-size:.76rem;line-height:1.35}
+  .pf{padding-top:6px}
+  .pose-note{font-size:.72rem;padding:6px 9px}
+  .pose-src{font-size:.68rem;line-height:1.4}
+  .pose-link{display:none}
+  .level-head h2{font-size:1.6rem}
+  .level-meta{border:1px solid #ccc;background:#fff;color:#333;font-size:.8rem;padding:8px 12px}
+  .level-meta b{color:#000}
+  .level-gaps{border:1px dashed #bbb;background:#fff;color:#333;font-size:.8rem;padding:8px 12px 8px 26px}
+  .sheet-print{display:none!important}
+  .days-all,.bup-actions{display:none!important}
+}
 </style></head>
 <body>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M19.8 3.2C11.3 3.5 5.2 6.2 4.1 11.6c-.6 2.8 1.3 5.1 4 5.1 5.2 0 9.9-6.1 11.7-13.5ZM4.3 20.8c1.9-6.2 5.6-10.1 11.5-13.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg></span><span>My Yoga Knowledge Base</span></a><nav class="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="beginner.html">Beginner</a><a href="intermediate.html">Intermediate</a><a href="advanced.html">Advanced</a><a href="warm-up.html">Warm-up</a><a href="research.html">Research / Theory</a><a href="gallery.html">Gallery</a><a href="practice.html" aria-current="page">Daily practice</a></nav></header>
@@ -90,53 +147,69 @@
 <main>
 <div class="wrap">
 <div class="crumbs"><a href="index.html">Home</a> / Daily practice</div>
-<div class="page-head"><span class="eyebrow">Slice 3 · Daily practice · issue #40</span>
+<div class="page-head"><span class="eyebrow">Daily practice · three levels · issues #40 and #48</span>
 <h1>Today's <em>practice</em></h1>
-<p class="lead">One breathing technique, one warm-up and the day's asanas, picked for you from the image library on a weekly plan. Same set all day, so what you read in the morning is what you teach from.</p></div>
-<div class="note-banner">Draft for review, issue #40. Every pick comes from the tagged image library (#38) — the reference id under each name is the tag that procedures and steps point at. Where your notes do not have the instructions, dos, don'ts or contradictions yet, the field says <i>to fill</i>; nothing here is invented. A card marked <span class="chip draft">Draft for review</span> carries draft notes compiled from the public sources listed under it, not your own notes.</div>
+<p class="lead">A separate daily set for beginner, intermediate and advanced, each picked from that level's own poses on its own weekly plan. Switch level, or open All three to see the same day at every level. Same set all day, so what you read in the morning is what you teach from.</p></div>
+<div class="note-banner">Draft for review, issues #40 and #48. Three levels now have their own daily set (#48), and All three prints one sheet per level. Every pick comes from the tagged image library (#38) — the reference id under each name is the tag that procedures and steps point at. Where your notes do not have the instructions, dos, don'ts or contradictions yet, the field says <i>to fill</i>; nothing here is invented. A card marked <span class="chip draft">Draft for review</span> carries draft notes compiled from the public sources listed under it, not your own notes.</div>
 
 <div class="bup-controls">
-  <div class="bup-group"><span class="bup-label">Your level</span><div class="chips" id="f-level" role="group" aria-label="Your level"></div></div>
-  <div class="bup-group"><span class="bup-label">Day</span><div class="bup-date"><input type="date" id="d-date" aria-label="Pick a day"><button type="button" id="d-today">Today</button><button type="button" id="d-print">Print this set</button></div></div>
+  <div class="bup-group"><span class="bup-label">Set</span><div class="chips" id="f-level" role="group" aria-label="Which set to show"></div></div>
+  <div class="bup-group"><span class="bup-label">Day</span><div class="bup-date"><input type="date" id="d-date" aria-label="Pick a day"><button type="button" id="d-today">Today</button></div></div>
+  <div class="bup-group"><span class="bup-label">Print</span><div class="bup-actions"><button type="button" id="d-print" class="primary">Print this set</button><button type="button" id="d-print-all">Print all three</button></div></div>
 </div>
 <div class="bup-warn" id="viewing-note" style="display:none"></div>
-<div class="bup-why" id="why"></div>
 </div>
 
-<div class="wrap" id="set"></div>
+<div id="view-single">
+<div class="wrap" id="set-single"></div>
+<section class="section wrap"><div class="section-head"><div><span class="eyebrow">Next six days</span><h2>The days <em>ahead</em></h2></div><p>Same weekly focus, next picks in the rotation at this level. Each name opens the image library.</p></div>
+<div class="days" id="days-single"></div></section>
+</div>
 
-<section class="section wrap"><div class="section-head"><div><span class="eyebrow">Next six days</span><h2>The days <em>ahead</em></h2></div><p>Same weekly focus, next picks in the rotation. Each name opens the image library.</p></div>
-<div class="days" id="days"></div></section>
+<div id="view-all">
+<div class="wrap" id="set-all"></div>
+<section class="section wrap"><div class="section-head"><div><span class="eyebrow">Next six days</span><h2>The days <em>ahead</em>, level by level</h2></div><p>The same date, three rotations. Each name opens the image library.</p></div>
+<div class="days-all" id="days-all"></div></section>
+</div>
 
 <section class="section wrap how-wrap"><div class="section-head"><div><span class="eyebrow">How this page picks</span><h2>Assumptions you can <em>correct</em></h2></div><p>Written down so you can change any of them in a word.</p></div>
 <div class="card"><ul class="how">
+<li><b>Three levels, three separate sets.</b> Each level has its own week, its own focus and its own asanas, and the same date gives three different sets. An asana is only ever picked at its own level: nothing is borrowed from another level to fill a slot.</li>
 <li><b>BUP order.</b> Breathing, then warm-up, then asana — your words, in that order, one breathing technique and one warm-up a day, then the asanas.</li>
 <li><b>The asana slot is three poses</b> from the week's focus, not one. The library holds individual poses, so a teachable set is drawn from the focus area rather than a single posture.</li>
-<li><b>It follows a weekly plan, not a random draw.</b> Each week takes the next focus area in a fixed teaching order (standing, forward bends, backbends, twists, hip openers, lateral bends, seated, core, prone, balancing, inversions, rest), and every day inside the week draws from that focus.</li>
-<li><b>No repeats until the pool runs out.</b> The week's focus is walked three poses a day in a fixed order, so a pose does not reappear until the pool has been used up. Breathing alternates through the techniques at your level, day by day.</li>
-<li><b>A short focus is topped up, not padded.</b> Where the week's focus has fewer than three poses at your level (beginner prone has two, for instance), the rest of the slot is a supporting pose from another focus at the same level, marked <i>supporting</i> so you can drop it.</li>
+<li><b>It follows a weekly plan, not a random draw.</b> Each week takes the next focus area in a fixed teaching order (standing, forward bends, backbends, twists, hip openers, lateral bends, seated, core, prone, balancing, inversions, rest), skipping any focus that has no pose at that level, and every day inside the week draws from that focus.</li>
+<li><b>A pose does not come back until the pool has been used up</b>, and where the pool is shorter than the week the page says so rather than pretending otherwise: three poses at a level in one focus means the same three every day that week, and one or two means they lead every day with supporting poses behind them.</li>
+<li><b>A short focus is topped up, not padded.</b> Where the week's focus has fewer than three poses at that level (beginner prone has two, for instance), the rest of the slot is a supporting pose from another focus at the same level, marked <i>supporting</i> so you can drop it.</li>
+<li><b>Breathing comes from the techniques tagged at that level.</b> Beginner has two and intermediate one; none is tagged advanced yet, so the advanced breathing slot stays empty until you tag one, rather than quietly borrowing a beginner's.</li>
+<li><b>Warm-up is not level-tagged yet.</b> The library's single warm-up is tagged <i>to assign</i>, so every level gets it. Tag it and it appears only where you put it.</li>
 <li><b>Same set all day.</b> Nothing is random at load time: the pick is computed from the date, so it is identical on every device and after a refresh, and the next six days are already fixed.</li>
+<li><b>Printing gives one sheet per level.</b> Print this set prints the level on screen; Print all three prints all three, each starting on a new page, with the draft labels and the source links on the sheet.</li>
 <li><b>Image and reference id, both.</b> The thumbnail shows the pose; the reference id is what procedures and steps will point at (#39), so it is on every card.</li>
-<li><b>Level starts at beginner</b> and is remembered in this browser. Switching level re-picks the week's focus from that level's poses.</li>
+<li><b>The set you were last looking at is remembered</b> in this browser, level or All three.</li>
 <li><b>Two library records are held out of beginner picks.</b> Mandukasana and Reclining Forward Fold stay in the library with their tags, but are never picked for a beginner set until you settle them (#44): the sources describe two different poses under the Mandukasana name, and Reclining Forward Fold is drawn as an advanced Plow variation.</li>
 <li><b>The 3-week lookahead and the 5-week level-up review are not on this page.</b> That is #41, student progression.</li>
 </ul></div></section>
 </main>
-<footer class="site-footer wrap"><span>Draft for review, issue #40. Not the live site.</span><span>Learn thoughtfully. Practice mindfully.</span></footer>
+<footer class="site-footer wrap"><span>Draft for review, issues #40 and #48. Not the live site.</span><span>Learn thoughtfully. Practice mindfully.</span></footer>
 <script src="library-data.js"></script>
 <script>
 const ITEMS=YOGA_ITEMS;
 (function(){
+  "use strict";
   var PER_DAY=3;
+  var LEVELS=["beginner","intermediate","advanced"];
   var RANK={beginner:0,intermediate:1,advanced:2};
   var LEVEL_LABEL={beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced","to assign":"To assign"};
   var FOCUS_ORDER=["Standing Asanas","Forward Bends","Backbends","Twists","Hip Openers","Lateral Bends","Seated Asanas","Core Asanas","Prone Asanas","Balancing Asanas","Inversions","Rest & supine"];
+  var FOCUS_SHORT={"Standing Asanas":"standing","Forward Bends":"forward bends","Backbends":"backbends","Twists":"twists","Hip Openers":"hip openers","Lateral Bends":"lateral bends","Seated Asanas":"seated","Core Asanas":"core","Prone Asanas":"prone","Balancing Asanas":"balancing","Inversions":"inversions","Rest & supine":"rest and supine"};
   var TYPE_LABEL={asana:"Asana","warm-up":"Warm-up",breathing:"Breathing"};
-  var ON_PREVIEW=location.pathname.indexOf("/myyoga-knowledge-base-issue-40/")===0;
-  var IMG_BASE=ON_PREVIEW?"":"../";
-  var GALLERY=ON_PREVIEW?"gallery.html":"gallery.html";
+  // Issue #47 moved this page to the repository root, so image and link paths are
+  // root-relative. (It used to sit in /draft/ and prefix everything with "../".)
+  var IMG_BASE="";
+  var GALLERY="gallery.html";
   var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var ISSUE_LABEL="issues #40 and #48";
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function imgPath(i){ if(!i.img) return ""; if(/^https?:/.test(i.img)) return i.img; return IMG_BASE+i.img.replace(/^\.\.\//,""); }
@@ -147,27 +220,37 @@ const ITEMS=YOGA_ITEMS;
   function fmt(d){var p=dparts(d);return DAYS[d.getDay()]+" "+p.d+" "+MON[p.m]+" "+p.y}
   function short(d){var p=dparts(d);return p.d+" "+MON[p.m]}
   function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+  function plainList(a){
+    if(!a.length) return "";
+    if(a.length===1) return a[0];
+    return a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+  }
 
-  // ---- pools -------------------------------------------------------------
-  // Issue #40 gate. Two library records keep their fields and their tags, but are
-  // never picked for a beginner set until Vijay settles them (issue #44):
-  //   mandukasana          - the sources describe two different poses under the name,
-  //                          so its teaching fields are deliberately left "to fill".
-  //   shayita-paschimatana - tagged beginner, but drawn as an advanced Halasana (Plow)
-  //                          variation, and its only description is the advanced one.
-  // Held out here, in one place, so the focus list, the focus pool and the supporting
-  // top-up pool all honour it.
+  // ---- pools, one per level ----------------------------------------------
+  // Issue #40 gate, unchanged. Two library records keep their fields and their
+  // tags, but are never picked for a beginner set until Vijay settles them (#44):
+  //   mandukasana          - the sources describe two different poses under the name.
+  //   shayita-paschimatana - tagged beginner, but drawn as an advanced Plow variation.
   var HELD_OUT_OF_BEGINNER={"mandukasana":1,"shayita-paschimatana":1};
   function heldOut(i,level){ return level==="beginner" && HELD_OUT_OF_BEGINNER[i.id]===1 }
-  function atLevel(lv){ var r=RANK[lv]; return ITEMS.filter(function(i){return RANK[i.level]!==undefined && RANK[i.level]<=r}) }
-  function focusForWeek(level,weekNo){
-    var list=FOCUS_ORDER.filter(function(f){return ITEMS.some(function(i){return i.type==="asana"&&i.level===level&&i.focus===f&&!heldOut(i,level)})});
-    if(!list.length) return null;
-    return list[mod(weekNo,list.length)];
+  // Issue #48: a level's set is built from that level's own poses only. Nothing is
+  // inherited from a lower level, so the same date gives three different sets.
+  function asanasAt(level){ return ITEMS.filter(function(i){return i.type==="asana"&&i.level===level&&!heldOut(i,level)}) }
+  function focusList(level){
+    var a=asanasAt(level);
+    return FOCUS_ORDER.filter(function(f){return a.some(function(i){return i.focus===f})});
   }
-  function asanaPool(level,focus){ return ITEMS.filter(function(i){return i.type==="asana"&&i.level===level&&i.focus===focus&&!heldOut(i,level)}) }
-  function breathPool(level){ var r=RANK[level]; return ITEMS.filter(function(i){return i.type==="breathing"&&RANK[i.level]!==undefined&&RANK[i.level]<=r}) }
-  function warmPool(){ return ITEMS.filter(function(i){return i.type==="warm-up"}) }
+  function focusForWeek(level,weekNo){
+    var l=focusList(level);
+    if(!l.length) return null;
+    return l[mod(weekNo,l.length)];
+  }
+  function asanaPool(level,focus){ return asanasAt(level).filter(function(i){return i.focus===focus}) }
+  function breathPool(level){ return ITEMS.filter(function(i){return i.type==="breathing"&&i.level===level}) }
+  // The one warm-up in the library is tagged "to assign", not another level, so it is
+  // offered to every level until it is tagged. A warm-up tagged for a level is only
+  // offered to that level.
+  function warmPool(level){ return ITEMS.filter(function(i){return i.type==="warm-up"&&(i.level===level||i.level==="to assign"||!RANK[i.level])}) }
 
   function plan(date,level){
     var di=dayIndex(date);
@@ -175,7 +258,7 @@ const ITEMS=YOGA_ITEMS;
     var weekNo=Math.floor(monday/7);
     var focus=focusForWeek(level,weekNo);
     var aPool=focus?asanaPool(level,focus):[];
-    var bPool=breathPool(level), wPool=warmPool();
+    var bPool=breathPool(level), wPool=warmPool(level);
     var dow=di-monday;                    // 0 = Monday
     var picks=[];
     if(aPool.length){
@@ -186,7 +269,7 @@ const ITEMS=YOGA_ITEMS;
     // Focus has fewer than three poses at this level: top the slot up from other
     // focus areas at the same level, so the day still has a teachable set.
     if(picks.length<PER_DAY){
-      var others=ITEMS.filter(function(i){return i.type==="asana"&&i.level===level&&i.focus!==focus&&!heldOut(i,level)});
+      var others=asanasAt(level).filter(function(i){return i.focus!==focus});
       others.sort(function(a,b){return FOCUS_ORDER.indexOf(a.focus)-FOCUS_ORDER.indexOf(b.focus)});
       var need=Math.min(PER_DAY-picks.length,others.length);
       if(need>0){
@@ -202,16 +285,43 @@ const ITEMS=YOGA_ITEMS;
     };
   }
 
+  // ---- what a level can actually fill -------------------------------------
+  function levelStats(level){
+    var a=asanasAt(level), fl=focusList(level);
+    return {
+      asanas:a.length,
+      focuses:fl.length,
+      empty:FOCUS_ORDER.filter(function(f){return fl.indexOf(f)<0}),
+      breath:breathPool(level).length,
+      warm:warmPool(level).length,
+      threePlus:fl.filter(function(f){return asanaPool(level,f).length>=PER_DAY}).length,
+      slots:7*PER_DAY
+    };
+  }
+  // Plain words for the places a level is too thin to fill a week. Nothing is hidden.
+  function levelNotes(level){
+    var s=levelStats(level), lv=LEVEL_LABEL[level].toLowerCase(), out=[];
+    var cov=s.asanas+" "+lv+" pose"+(s.asanas===1?"":"s")+" across "+(s.empty.length?s.focuses+" of "+FOCUS_ORDER.length+" focus areas":"all "+FOCUS_ORDER.length+" focus areas");
+    if(s.empty.length) cov+=", with nothing tagged "+lv+" in "+plainList(s.empty.map(function(f){return FOCUS_SHORT[f]||f}));
+    cov+=". ";
+    cov+=s.threePlus===0
+      ? "No focus area at this level holds three poses, so every day here needs a supporting pose from another focus."
+      : s.threePlus+" of those "+s.focuses+" focus areas "+(s.threePlus===1?"holds":"hold")+" three or more poses, so only a week in "+(s.threePlus===1?"that focus runs":"one of those runs")+" without repeating a pose.";
+    out.push(cov);
+    if(!s.breath) out.push("No breathing technique is tagged "+lv+" yet, so the breathing slot is empty at this level until one is added.");
+    return out;
+  }
+  // Plain words for this particular week, where the focus itself is short.
+  function focusNote(p){
+    var lv=LEVEL_LABEL[p.level].toLowerCase();
+    if(!p.focus) return "No asanas are tagged "+lv+" yet, so there is no week's focus to draw from.";
+    if(p.aPoolSize===1) return "This focus has one pose tagged "+lv+", so it leads every day of the week and the other two slots are supporting poses from another focus at the same level.";
+    if(p.aPoolSize===2) return "This focus has two poses tagged "+lv+", so they lead every day of the week and the third slot is a supporting pose from another focus at the same level.";
+    if(p.aPoolSize===3) return "This focus has exactly three poses tagged "+lv+", so the same three come up every day of this week.";
+    return "This focus has "+p.aPoolSize+" poses tagged "+lv+", three a day, so a pose does not come back until the pool has been used up.";
+  }
+
   // ---- render ------------------------------------------------------------
-  var state={level:"beginner", date:new Date()};
-  try{ var saved=localStorage.getItem("yoga-bup-level"); if(saved&&RANK[saved]!==undefined) state.level=saved; }catch(e){}
-  state.date.setHours(0,0,0,0);
-
-  var elLevel=document.getElementById("f-level"), elDate=document.getElementById("d-date"),
-      elToday=document.getElementById("d-today"), elSet=document.getElementById("set"),
-      elWhy=document.getElementById("why"), elDays=document.getElementById("days"),
-      elNote=document.getElementById("viewing-note"), elPrint=document.getElementById("d-print");
-
   function media(i){
     if(i.img) return '<img src="'+esc(imgPath(i))+'" alt="'+esc(i.name+(i.sanskrit?" ("+i.sanskrit+")":""))+'" loading="lazy" decoding="async">';
     return '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4 17l5-5 4 4 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>no image yet</span></div>';
@@ -249,49 +359,106 @@ const ITEMS=YOGA_ITEMS;
       +'<h2>'+title+'</h2><p>'+sub+'</p></div>'+body+'</section>';
   }
 
-  function render(){
-    var p=plan(state.date,state.level);
-    var isToday=isoKey(state.date)===isoKey(new Date());
-    elNote.style.display=isToday?"none":"block";
-    elNote.innerHTML=isToday?"":'You are looking at <b>'+esc(fmt(state.date))+'</b>, not today. <a href="#" id="back-today">Back to today</a>';
-    var bt=document.getElementById("back-today"); if(bt) bt.onclick=function(e){e.preventDefault();setDate(new Date())};
+  // One level's whole daily set: heading, what this level can fill, then BUP.
+  function levelSection(level,date,opts){
+    opts=opts||{};
+    var p=plan(date,level);
+    var lv=LEVEL_LABEL[level].toLowerCase();
+    var notes=levelNotes(level);
+    var breathSub=p.bPoolSize
+      ? "Picked from the "+p.bPoolSize+" technique"+(p.bPoolSize===1?"":"s")+" tagged "+esc(lv)+". Start here. Sit or lie down and settle the breath first."
+      : "No breathing technique is tagged "+esc(lv)+" yet, so this slot is empty at this level.";
+    var warmSub="Move before the postures."+(p.warm&&(p.warm.level==="to assign"||!RANK[p.warm.level])?" The library's warm-up is not level-tagged yet (tagged <i>to assign</i>), so every level gets it.":"");
+    var asanaSub="The week's focus at this level: "+esc(p.focus||"none")+". "
+      +(p.aPoolSize===0?"No asana is tagged "+esc(lv)+" in this focus yet."
+        :(p.aPoolSize<PER_DAY?"Only "+p.aPoolSize+" pose"+(p.aPoolSize===1?"":"s")+" tagged "+esc(lv)+" in this focus, so the rest of the slot is a supporting pose from another focus at the same level.":""));
+    var meta='<div class="level-meta"><b>Week of '+esc(short(new Date(p.monday*86400000+43200000)))+'</b> · focus <b>'+esc(p.focus||"none at this level")+'</b> · '
+      +'<b>'+p.aPoolSize+'</b> pose'+(p.aPoolSize===1?'':'s')+' at this level in this focus · '
+      +'<b>'+p.bPoolSize+'</b> breathing technique'+(p.bPoolSize===1?'':'s')+' tagged '+esc(lv)+' · '
+      +'<b>'+p.wPoolSize+'</b> warm-up'+(p.wPoolSize===1?'':'s')+' available.<br>'+esc(focusNote(p))+'</div>';
+    return '<section class="level-set" data-level="'+level+'">'
+      +'<div class="print-head">'+esc(LEVEL_LABEL[level])+' set · '+esc(fmt(date))+' · Draft for review, '+esc(ISSUE_LABEL)+'</div>'
+      +'<div class="level-head"><h2>'+esc(LEVEL_LABEL[level])+' <em>set</em></h2>'
+      +'<p class="level-when">'+esc(fmt(date))+'</p>'
+      +(opts.sheet?'<button type="button" class="sheet-print" data-print-level="'+level+'">Print this sheet</button>':'')
+      +'</div>'
+      +meta
+      +(notes.length?'<ul class="level-gaps">'+notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul>':'')
+      + slot(1,"Breathing",breathSub,p.breathing?[p.breathing]:[],"No breathing technique is tagged "+lv+" yet.")
+      + slot(2,"Warm-up",warmSub,p.warm?[p.warm]:[],"No warm-up in the library yet.")
+      + slot(3,"Asana",asanaSub,p.asanas,"No asana is tagged "+lv+" in this week's focus yet.")
+      +'</section>';
+  }
 
-    var whyBits='<b>Week of '+esc(short(new Date(p.monday*86400000+43200000)))+'</b><span>focus <b>'+esc(p.focus||"none at this level")+'</b> · level <b>'+esc(LEVEL_LABEL[p.level])+'</b></span>';
-    whyBits+='<span>Asana picks walk the '+p.aPoolSize+' '+LEVEL_LABEL[p.level].toLowerCase()+' pose'+(p.aPoolSize===1?'':'s')+' in this focus, '+(p.aPoolSize>PER_DAY?PER_DAY+' a day':'all of them')+', so a pose does not come back until the pool has been used up'
-      +(p.aPoolSize<PER_DAY?' — the rest of the slot is a supporting pose from another focus at your level':'')
-      +'. Breathing alternates through '+p.bPoolSize+' technique'+(p.bPoolSize===1?'':'s')+' at this level. Warm-up has '+p.wPoolSize+' entr'+(p.wPoolSize===1?'y':'ies')+' in the library so far.</span>';
-    elWhy.innerHTML=whyBits;
-
-    var asanaNote = p.aPoolSize===0 ? "No asanas at this level in this focus yet."
-      : (p.aPoolSize<PER_DAY ? "Only "+p.aPoolSize+" pose"+(p.aPoolSize===1?"":"s")+" at this level in "+p.focus+", so the rest of the slot is a supporting pose from another focus at the same level."
-      : "");
-    elSet.innerHTML =
-        slot(1,"Breathing","Start here. Sit or lie down and settle the breath first.",p.breathing?[p.breathing]:[],"No breathing technique at this level yet.")
-      + slot(2,"Warm-up","Move before the postures.",p.warm?[p.warm]:[],"No warm-up in the library yet.")
-      + slot(3,"Asana","The week's focus: "+esc(p.focus||"-")+". "+(asanaNote?esc(asanaNote):""),p.asanas,"No asana at this level in this week's focus yet.");
-
+  function daysBlock(level,date,n){
     var rows="";
-    for(var k=1;k<=6;k++){
-      var d=addDays(state.date,k), q=plan(d,state.level);
+    for(var k=1;k<=n;k++){
+      var d=addDays(date,k), q=plan(d,level);
       rows+='<div class="day"><div class="day-when">'+esc(DAYS[d.getDay()])+'<span>'+esc(short(d))+' · focus '+esc(q.focus||"-")+'</span></div><div class="day-set">'
         +'<div><span class="day-tag">Breathing</span>'+(q.breathing?'<a href="'+esc(GALLERY)+'">'+esc(q.breathing.name)+'</a>':'<em>none</em>')+'</div>'
         +'<div><span class="day-tag">Warm-up</span>'+(q.warm?'<a href="'+esc(GALLERY)+'">'+esc(q.warm.name)+'</a>':'<em>none</em>')+'</div>'
         +'<div><span class="day-tag">Asana</span>'+(q.asanas.length?'<span class="names">'+q.asanas.map(function(x){return '<a href="'+esc(GALLERY)+'">'+esc((x.item||x).name)+'</a>'+(x.support?' <em>(supporting)</em>':'')}).join(", ")+'</span>':'<em>none</em>')+'</div>'
         +'</div></div>';
     }
-    elDays.innerHTML=rows;
+    return rows;
+  }
 
-    elDate.value=isoKey(state.date);
-    Array.prototype.forEach.call(elLevel.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===state.level)});
+  var state={view:"beginner", date:new Date()};
+  try{
+    var saved=localStorage.getItem("yoga-bup-view")||localStorage.getItem("yoga-bup-level");
+    if(saved==="all"||RANK[saved]!==undefined) state.view=saved;
+  }catch(e){}
+  state.date.setHours(0,0,0,0);
+
+  var elLevel=document.getElementById("f-level"), elDate=document.getElementById("d-date"),
+      elToday=document.getElementById("d-today"), elPrint=document.getElementById("d-print"),
+      elPrintAll=document.getElementById("d-print-all"),
+      elSingle=document.getElementById("set-single"), elAll=document.getElementById("set-all"),
+      elDaysSingle=document.getElementById("days-single"), elDaysAll=document.getElementById("days-all"),
+      elNote=document.getElementById("viewing-note");
+
+  function render(){
+    var d=state.date;
+    var current=state.view==="all"?"beginner":state.view;
+    var isToday=isoKey(d)===isoKey(new Date());
+    elNote.style.display=isToday?"none":"block";
+    elNote.innerHTML=isToday?"":'You are looking at <b>'+esc(fmt(d))+'</b>, not today. <a href="#" id="back-today">Back to today</a>';
+    var bt=document.getElementById("back-today"); if(bt) bt.onclick=function(e){e.preventDefault();setDate(new Date())};
+
+    elSingle.innerHTML=levelSection(current,d,{sheet:false});
+    elAll.innerHTML=LEVELS.map(function(lv){return levelSection(lv,d,{sheet:true})}).join("");
+    elDaysSingle.innerHTML=daysBlock(current,d,6);
+    elDaysAll.innerHTML=LEVELS.map(function(lv){return '<div><h3>'+esc(LEVEL_LABEL[lv])+'</h3>'+daysBlock(lv,d,6)+'</div>'}).join("");
+
+    elDate.value=isoKey(d);
+    document.body.classList.toggle("view-all",state.view==="all");
+    document.body.classList.toggle("view-single",state.view!=="all");
+    elPrint.style.display=state.view==="all"?"none":"";
+    Array.prototype.forEach.call(elLevel.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.dataset.v===state.view)});
   }
 
   function setDate(d){ d=new Date(d.getTime()); d.setHours(0,0,0,0); state.date=d; render(); }
+  function setView(v){ state.view=v; try{localStorage.setItem("yoga-bup-view",v)}catch(e){} render(); }
 
-  elLevel.innerHTML=Object.keys(RANK).map(function(k){return '<button type="button" data-v="'+k+'" aria-pressed="'+(state.level===k)+'">'+LEVEL_LABEL[k]+'</button>'}).join("");
-  elLevel.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; state.level=b.dataset.v; try{localStorage.setItem("yoga-bup-level",state.level)}catch(err){} render();});
+  var PRINT_CLASSES=["print-all","print-one","print-beginner","print-intermediate","print-advanced"];
+  function printScope(scope,level){
+    PRINT_CLASSES.forEach(function(c){document.body.classList.remove(c)});
+    document.body.classList.add(scope==="all"?"print-all":"print-one");
+    if(scope!=="all"&&level) document.body.classList.add("print-"+level);
+    window.print();
+  }
+  window.addEventListener("afterprint",function(){PRINT_CLASSES.forEach(function(c){document.body.classList.remove(c)})});
+
+  elLevel.innerHTML=[LEVELS.map(function(k){return '<button type="button" data-v="'+k+'">'+LEVEL_LABEL[k]+'</button>'}).join(""),'<button type="button" data-v="all">All three</button>'].join("");
+  elLevel.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return; setView(b.dataset.v)});
   elDate.addEventListener("change",function(){ if(elDate.value){ var bits=elDate.value.split("-"); setDate(new Date(+bits[0],+bits[1]-1,+bits[2])); } });
   elToday.addEventListener("click",function(){ setDate(new Date()) });
-  elPrint.addEventListener("click",function(){ window.print() });
+  elPrint.addEventListener("click",function(){ printScope("one",state.view) });
+  elPrintAll.addEventListener("click",function(){ printScope("all") });
+  elAll.addEventListener("click",function(e){
+    var b=e.target.closest(".sheet-print"); if(!b) return;
+    printScope("one",b.dataset.printLevel);
+  });
 
   render();
 })();
